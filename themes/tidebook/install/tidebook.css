@@ -1,0 +1,1497 @@
+/*
+  潮汐手记  ·  Tidebook
+  Typora  /  日潮与夜航  /  1.3
+  独立主题，字体取自本机，所有线图内嵌，无需联网。
+  建议把个性化设置写在同目录的 tidebook.user.css。
+  例如缩窄版心
+    :root { --tb-width: 58rem; }
+  只保留文字和编号，隐藏装饰图
+    :root { --tb-scene: none; --tb-coast: none; --tb-art-width: 0px; }
+*/
+
+/* 01   字体与版心
+   Maple 的中文补字版仅用于拉丁字符，汉字交给霞鹜文楷。 */
+@font-face {
+    font-family: "Tidebook Latin";
+    src: local("MapleMono-Regular"), local("Maple Mono Regular"), local("Maple Mono"),
+         local("MapleMono-NF-Regular"), local("Maple Mono NF Regular"), local("Maple Mono NF"),
+         local("MapleMono-NF-CN-Regular"), local("Maple Mono NF CN Regular"), local("Maple Mono NF CN");
+    font-weight: 400;
+    unicode-range: U+0020-007E, U+00C0-024F, U+1E00-1EFF, U+FF10-FF19, U+FF21-FF3A, U+FF41-FF5A;
+}
+@font-face {
+    font-family: "Tidebook Latin";
+    src: local("MapleMono-Bold"), local("Maple Mono Bold"),
+         local("MapleMono-NF-Bold"), local("Maple Mono NF Bold"),
+         local("MapleMono-NF-CN-Bold"), local("Maple Mono NF CN Bold");
+    font-weight: 700;
+    unicode-range: U+0020-007E, U+00C0-024F, U+1E00-1EFF, U+FF10-FF19, U+FF21-FF3A, U+FF41-FF5A;
+}
+:root {
+    --tb-kai: "LXGW WenKai", "LXGW WenKai GB Fusion", "霞鹜文楷", "Kaiti SC", "PingFang SC", "Noto Serif CJK SC", serif;
+    --tb-mixed: "Tidebook Latin", "Maple Mono", "Maple Mono NF", var(--tb-kai);
+    --monospace: "Maple Mono", "Maple Mono NF", "Maple Mono NF CN", Menlo, "SFMono-Regular", Consolas, monospace;
+    --tb-width: 63rem;
+    --tb-leading: 1.9;
+    --tb-art-width: min(37%, 17.5rem);
+    --tb-gutter: clamp(1.35rem, 4.3vw, 4.1rem);
+    --tb-size: 1.2rem;
+
+    /* Typora 的颜色变量与主题色联动 */
+    --bg-color: var(--tb-page);
+    --text-color: var(--tb-ink);
+    --control-text-color: var(--tb-ink);
+    --meta-content-color: var(--tb-quiet);
+    --md-char-color: var(--tb-quiet);
+    --primary-color: var(--tb-water);
+    --primary-btn-border-color: var(--tb-water);
+    --primary-btn-text-color: var(--tb-page);
+    --select-text-bg-color: var(--tb-selection);
+    --search-select-bg-color: var(--tb-sun);
+    --search-select-text-color: #30291f;
+    --side-bar-bg-color: var(--tb-rail);
+    --window-border: 1px solid var(--tb-line);
+    --active-file-border-color: var(--tb-lamp);
+    --active-file-bg-color: var(--tb-dock);
+    --active-file-text-color: var(--tb-salt);
+    --item-hover-bg-color: var(--tb-panel);
+    --item-hover-text-color: var(--tb-title);
+    --rawblock-edit-panel-bd: var(--tb-line);
+    --blur-text-color: var(--tb-blur);
+    --tb-lamp: #ffba82;
+    --tb-salt: #fff9ea;
+    --tb-nav: #d8e7e2;
+    --tb-ordinates: #99c5bb;
+    --tb-sun: #f5ce87;
+    --tb-break: url("data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 35 16%22 width=%2235%22 height=%2216%22%3E%3Cpath d=%22M1 4q4-3 8 0t8 0t8 0t8 0%22 stroke=%22%235c958d%22 stroke-width=%221.45%22 opacity=%221%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M1 9q4-3 8 0t8 0t8 0t8 0%22 stroke=%22%235c958d%22 stroke-width=%221.45%22 opacity=%221%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M1 14q4-3 8 0t8 0t8 0t8 0%22 stroke=%22%235c958d%22 stroke-width=%221.45%22 opacity=%221%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E");
+}
+
+/* 02   调色板。日潮为基础色，夜航跟随系统，打印使用日潮。 */
+:root {
+    color-scheme: light;
+    --tb-page: #fbf8ef;
+    /* 快速打开 */
+    --qo-panel: #fcfaf2;
+    --qo-search: #fffdf8;
+    --qo-text: #233c3a;
+    --qo-secondary: #526962;
+    --qo-edge: #c4d2c7;
+    --qo-focus: #136b60;
+    --qo-active: #deeee5;
+    --qo-active-title: #123f3a;
+    --qo-active-path: #415f54;
+    --qo-hover: #edf2e9;
+    --qo-selection: #c1dfd4;
+    --qo-match: #8b3922;
+    --qo-match-bg: #f7e2c9;
+    --qo-scroll: #8aa49a;
+    --qo-shadow: rgba(23,49,44,.19);
+    --tb-level-2: #974732;
+    --tb-level-3: #24665e;
+    --tb-level-4: #3d607c;
+    --tb-level-5: #735878;
+    --tb-level-6: #6f5e3e;
+    --tb-ink: #293c3b;
+    --tb-title: #133f3f;
+    --tb-quiet: #5e6e68;
+    --tb-water: #106961;
+    --tb-rust: #ae4027;
+    --tb-sapphire: #315878;
+    --tb-plum: #77527a;
+    --tb-line: #c8d3c8;
+    --tb-panel: #f1f1e7;
+    --tb-surf: #e2eee7;
+    --tb-note: #f6ebda;
+    --tb-highlight: #f8d999;
+    --tb-selection: #c1dfd4;
+    --tb-blur: rgba(41,60,59,.38);
+    --tb-rail: #133e3f;
+    --tb-dock: #275657;
+    --tb-deep: #103436;
+    --tb-code: #153638;
+    --tb-code-border: #214c4b;
+    --tb-note-paper: #e2eff7;
+    --tb-note-accent: #235f86;
+    --tb-tip-paper: #e2f0e6;
+    --tb-tip-accent: #17644b;
+    --tb-important-paper: #eee7f7;
+    --tb-important-accent: #66428b;
+    --tb-warning-paper: #f9edca;
+    --tb-warning-accent: #7c5010;
+    --tb-caution-paper: #f9e4e0;
+    --tb-caution-accent: #9b382e;
+    --tb-tick: url("data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 18 18%22 width=%2218%22 height=%2218%22%3E%3Cpath d=%22M3 9l4 4 8-9%22 stroke=%22%23ffffff%22 stroke-width=%222.8%22 opacity=%221%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E");
+    --tb-scene: url("data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 332 100%22 width=%22332%22 height=%22100%22%3E%3Ccircle cx=%22231%22 cy=%2250%22 r=%2234%22 fill=%22%23e46742%22 opacity=%221%22/%3E%3Cpath d=%22M190 50a41 41 0 0 1 82 0%22 stroke=%22%23e46742%22 stroke-width=%220.8%22 opacity=%220.4%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M185 50a46 46 0 0 1 92 0%22 stroke=%22%23e46742%22 stroke-width=%220.8%22 opacity=%220.4%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cg transform=%22translate(131 32) scale(1)%22%3E%3Cpath d=%22M-11 -3Q-4 -4 0 1Q4 -6 12 -6%22 stroke=%22%23205d5a%22 stroke-width=%221.9%22 opacity=%221%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/g%3E%3Cg transform=%22translate(152 21) scale(0.67)%22%3E%3Cpath d=%22M-11 -3Q-4 -4 0 1Q4 -6 12 -6%22 stroke=%22%23205d5a%22 stroke-width=%221.9%22 opacity=%221%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/g%3E%3Cg transform=%22translate(166 39) scale(0.48)%22%3E%3Cpath d=%22M-11 -3Q-4 -4 0 1Q4 -6 12 -6%22 stroke=%22%23205d5a%22 stroke-width=%221.9%22 opacity=%221%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/g%3E%3Cpath d=%22M194 69H267V85H194Z%22 stroke=%22none%22 stroke-width=%220%22 opacity=%221%22 fill=%22%23fbf8ef%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M47 74Q82 70 101 62L124 56 141 58 165 48 182 50 196 55 209 55 221 62 236 68 256 63 266 56 281 51 295 45 311 43 332 34V77Z%22 stroke=%22none%22 stroke-width=%220%22 opacity=%221%22 fill=%22%23c5d6c8%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M95 72Q117 63 137 65L155 61 163 58 172 59 188 66 197 66 213 72 239 74 258 68 281 64 307 48 318 50 332 45V76Z%22 stroke=%22none%22 stroke-width=%220%22 opacity=%221%22 fill=%22%237eaaa0%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M263 74l14-5 13-3 8-6 8 1 7-5 19-4v22Z%22 stroke=%22none%22 stroke-width=%220%22 opacity=%221%22 fill=%22%23246a68%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M23 75H332%22 stroke=%22%23246a68%22 stroke-width=%221%22 opacity=%220.75%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M23 77C105 73 128 80 199 77S269 78 332 76%22 stroke=%22%23498b82%22 stroke-width=%220.9%22 opacity=%220.58%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M212 77h32%22 stroke=%22%23e46742%22 stroke-width=%221.8%22 opacity=%220.95%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M49 81C105 77 128 84 199 81S269 82 332 80%22 stroke=%22%23498b82%22 stroke-width=%220.9%22 opacity=%220.58%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M220 81h33%22 stroke=%22%23e46742%22 stroke-width=%221.8%22 opacity=%220.95%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M15 85C105 81 128 88 199 85S269 86 332 84%22 stroke=%22%23498b82%22 stroke-width=%220.9%22 opacity=%220.58%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M217 85h22%22 stroke=%22%23e46742%22 stroke-width=%221.8%22 opacity=%220.95%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M0 89C105 85 128 92 199 89S269 90 332 88%22 stroke=%22%23498b82%22 stroke-width=%220.9%22 opacity=%220.58%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M206 89h21%22 stroke=%22%23e46742%22 stroke-width=%221.8%22 opacity=%220.95%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M39 93C105 89 128 96 199 93S269 94 332 92%22 stroke=%22%23498b82%22 stroke-width=%220.9%22 opacity=%220.58%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M203 93h24%22 stroke=%22%23e46742%22 stroke-width=%221.8%22 opacity=%220.95%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M40 97C105 93 128 100 199 97S269 98 332 96%22 stroke=%22%23498b82%22 stroke-width=%220.9%22 opacity=%220.58%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M212 97h14%22 stroke=%22%23e46742%22 stroke-width=%221.8%22 opacity=%220.95%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M93 100Q139 95 174 97T243 94Q266 93 285 85L294 83 306 76 315 75 332 67V100Z%22 stroke=%22none%22 stroke-width=%220%22 opacity=%221%22 fill=%22%23246a68%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M248 96Q286 92 306 80L332 73%22 stroke=%22%23c5d6c8%22 stroke-width=%220.7%22 opacity=%220.8%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M260 97Q290 95 306 84L332 77%22 stroke=%22%23c5d6c8%22 stroke-width=%220.7%22 opacity=%220.8%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M272 98Q294 98 306 88L332 81%22 stroke=%22%23c5d6c8%22 stroke-width=%220.7%22 opacity=%220.8%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M284 99Q298 101 306 92L332 85%22 stroke=%22%23c5d6c8%22 stroke-width=%220.7%22 opacity=%220.8%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M0 100Q32 96 59 95L77 93 93 87 107 85 119 86 126 82 142 86 151 91 183 98 193 100Z%22 stroke=%22none%22 stroke-width=%220%22 opacity=%221%22 fill=%22%237eaaa0%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M0 100Q42 99 66 96L86 92 113 90 133 96 164 100Z%22 stroke=%22none%22 stroke-width=%220%22 opacity=%221%22 fill=%22%23246a68%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M161 84h27l-5 4h-15Z%22 stroke=%22none%22 stroke-width=%220%22 opacity=%221%22 fill=%22%23205d5a%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M174 84V50%22 stroke=%22%23205d5a%22 stroke-width=%221.25%22 opacity=%221%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M172 54L159 81H172Z%22 stroke=%22none%22 stroke-width=%220%22 opacity=%221%22 fill=%22%23205d5a%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M176 57L188 81H176Z%22 stroke=%22none%22 stroke-width=%220%22 opacity=%221%22 fill=%22%23e46742%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E");
+    --tb-coast: url("data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 360 218%22 width=%22360%22 height=%22218%22%3E%3Cpath d=%22M85 82L306 20 316 48Z%22 stroke=%22none%22 stroke-width=%220%22 opacity=%220.055%22 fill=%22%23deb284%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M85 82L306 20%22 stroke=%22%23deb284%22 stroke-width=%220.75%22 opacity=%220.18%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M-18 164C47 158 94 153 143 174S256 189 378 119%22 stroke=%22%238bb7b0%22 stroke-width=%220.98%22 opacity=%220.29%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M-18 168C47 163 94 158 143 177S256 192 378 125%22 stroke=%22%238bb7b0%22 stroke-width=%220.98%22 opacity=%220.29%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M-18 172C47 168 94 163 143 180S256 195 378 131%22 stroke=%22%238bb7b0%22 stroke-width=%220.98%22 opacity=%220.29%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M-18 176C47 173 94 168 143 183S256 198 378 137%22 stroke=%22%238bb7b0%22 stroke-width=%220.98%22 opacity=%220.29%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M-18 180C47 178 94 173 143 186S256 201 378 143%22 stroke=%22%238bb7b0%22 stroke-width=%220.98%22 opacity=%220.29%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M-18 184C47 183 94 178 143 189S256 204 378 149%22 stroke=%22%238bb7b0%22 stroke-width=%220.98%22 opacity=%220.29%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M-18 188C47 188 94 183 143 192S256 207 378 155%22 stroke=%22%238bb7b0%22 stroke-width=%220.98%22 opacity=%220.29%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M-18 192C47 193 94 188 143 195S256 210 378 161%22 stroke=%22%238bb7b0%22 stroke-width=%220.98%22 opacity=%220.29%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M-18 196C47 198 94 193 143 198S256 213 378 167%22 stroke=%22%238bb7b0%22 stroke-width=%220.98%22 opacity=%220.29%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M-18 200C47 203 94 198 143 201S256 216 378 173%22 stroke=%22%238bb7b0%22 stroke-width=%220.98%22 opacity=%220.29%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M-18 204C47 208 94 203 143 204S256 219 378 179%22 stroke=%22%238bb7b0%22 stroke-width=%220.98%22 opacity=%220.29%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M-18 208C47 213 94 208 143 207S256 222 378 185%22 stroke=%22%238bb7b0%22 stroke-width=%220.98%22 opacity=%220.29%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M-18 212C47 218 94 213 143 210S256 225 378 191%22 stroke=%22%238bb7b0%22 stroke-width=%220.98%22 opacity=%220.29%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M-18 216C47 223 94 218 143 213S256 228 378 197%22 stroke=%22%238bb7b0%22 stroke-width=%220.98%22 opacity=%220.29%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M-7 177C60 139 82 174 162 144S247 107 367 153%22 stroke=%22%2352958b%22 stroke-width=%221.1%22 opacity=%220.4%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M-7 182C60 145 82 178 162 148S247 113 367 156%22 stroke=%22%2352958b%22 stroke-width=%221.1%22 opacity=%220.4%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M-7 187C60 151 82 182 162 152S247 119 367 159%22 stroke=%22%2352958b%22 stroke-width=%221.1%22 opacity=%220.4%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M-7 192C60 157 82 186 162 156S247 125 367 162%22 stroke=%22%2352958b%22 stroke-width=%221.1%22 opacity=%220.4%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M-7 197C60 163 82 190 162 160S247 131 367 165%22 stroke=%22%2352958b%22 stroke-width=%221.1%22 opacity=%220.4%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M-7 202C60 169 82 194 162 164S247 137 367 168%22 stroke=%22%2352958b%22 stroke-width=%221.1%22 opacity=%220.4%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M-7 207C60 175 82 198 162 168S247 143 367 171%22 stroke=%22%2352958b%22 stroke-width=%221.1%22 opacity=%220.4%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M-7 212C60 181 82 202 162 172S247 149 367 174%22 stroke=%22%2352958b%22 stroke-width=%221.1%22 opacity=%220.4%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M-7 217C60 187 82 206 162 176S247 155 367 177%22 stroke=%22%2352958b%22 stroke-width=%221.1%22 opacity=%220.4%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M-7 222C60 193 82 210 162 180S247 161 367 180%22 stroke=%22%2352958b%22 stroke-width=%221.1%22 opacity=%220.4%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M-7 227C60 199 82 214 162 184S247 167 367 183%22 stroke=%22%2352958b%22 stroke-width=%221.1%22 opacity=%220.4%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M-7 232C60 205 82 218 162 188S247 173 367 186%22 stroke=%22%2352958b%22 stroke-width=%221.1%22 opacity=%220.4%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M0 159L13 154 25 147 36 148 48 141 64 141 78 133 96 135 107 145 125 146 138 153 0 172Z%22 stroke=%22none%22 stroke-width=%220%22 opacity=%220.15%22 fill=%22%2352958b%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M0 159L13 154 25 147 36 148 48 141 64 141 78 133 96 135 107 145 125 146 138 153%22 stroke=%22%23a4c7ba%22 stroke-width=%221.3%22 opacity=%220.43%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M68 136L74 91H87L93 135Z%22 stroke=%22none%22 stroke-width=%220%22 opacity=%220.43%22 fill=%22%23a4c7ba%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M82 91H87L93 135 85 134Z%22 stroke=%22none%22 stroke-width=%220%22 opacity=%220.55%22 fill=%22%2352958b%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M70 90H91M72 87H89M75 86V80H86V86M72 78L81 71 89 78ZM81 71V67%22 stroke=%22%23a4c7ba%22 stroke-width=%221.55%22 opacity=%220.7%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Ccircle cx=%2280.7%22 cy=%2282.8%22 r=%223%22 fill=%22%23f3b47e%22 opacity=%220.95%22/%3E%3Ccircle cx=%2280.7%22 cy=%2282.8%22 r=%227%22 fill=%22%23f3b47e%22 opacity=%220.17%22/%3E%3Cpath d=%22M79 102v3m-1 8v4m-1 11v4%22 stroke=%22%23123b3e%22 stroke-width=%222%22 opacity=%220.9%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M145 113H206%22 stroke=%22%238bb7b0%22 stroke-width=%220.8%22 opacity=%220.23%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M161 110H213%22 stroke=%22%238bb7b0%22 stroke-width=%220.8%22 opacity=%220.23%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M177 107H220%22 stroke=%22%238bb7b0%22 stroke-width=%220.8%22 opacity=%220.23%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M193 104H227%22 stroke=%22%238bb7b0%22 stroke-width=%220.8%22 opacity=%220.23%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M233 76q5-1 9 2 3-5 9-5M258 65q3 0 6 2 2-4 6-4%22 stroke=%22%23a4c7ba%22 stroke-width=%221.3%22 opacity=%220.42%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E");
+    --mermaid-theme: neutral;
+}
+/* TIDEBOOK_DARK_START */
+@media screen and (prefers-color-scheme: dark) {
+    :root {
+        color-scheme: dark;
+        --tb-page: #11252b;
+        /* 快速打开 */
+        --qo-panel: #132a30;
+        --qo-search: #0d2127;
+        --qo-text: #e1ebe6;
+        --qo-secondary: #a6bfbb;
+        --qo-edge: #38585b;
+        --qo-focus: #81d5c4;
+        --qo-active: #204744;
+        --qo-active-title: #f8f3e4;
+        --qo-active-path: #b5d4c8;
+        --qo-hover: #1b383e;
+        --qo-selection: #355d5f;
+        --qo-match: #ffd2a6;
+        --qo-match-bg: #473932;
+        --qo-scroll: #507876;
+        --qo-shadow: rgba(0,10,16,.44);
+        --tb-level-2: #e7ac8c;
+        --tb-level-3: #8dcabb;
+        --tb-level-4: #9ebcd7;
+        --tb-level-5: #c0aacb;
+        --tb-level-6: #c8bd96;
+        --tb-ink: #e1ebe6;
+        --tb-title: #f8eed9;
+        --tb-quiet: #a1bab6;
+        --tb-water: #81d5c4;
+        --tb-rust: #ffad80;
+        --tb-sapphire: #9ec6f3;
+        --tb-plum: #d8b1df;
+        --tb-line: #355056;
+        --tb-panel: #193139;
+        --tb-surf: #1b3e41;
+        --tb-note: #2d3332;
+        --tb-highlight: #584323;
+        --tb-selection: #35585d;
+        --tb-blur: rgba(216,228,223,.38);
+        --tb-rail: #0c1d23;
+        --tb-dock: #1b3a40;
+        --tb-deep: #0f282d;
+        --tb-code: #091b20;
+        --tb-code-border: #264349;
+        --tb-note-paper: #1b374b;
+        --tb-note-accent: #91cff6;
+        --tb-tip-paper: #143e38;
+        --tb-tip-accent: #88dfba;
+        --tb-important-paper: #322f4b;
+        --tb-important-accent: #ceb0f6;
+        --tb-warning-paper: #413721;
+        --tb-warning-accent: #f7ce7e;
+        --tb-caution-paper: #462c31;
+        --tb-caution-accent: #ffa99c;
+        --tb-tick: url("data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 18 18%22 width=%2218%22 height=%2218%22%3E%3Cpath d=%22M3 9l4 4 8-9%22 stroke=%22%23103234%22 stroke-width=%222.8%22 opacity=%221%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E");
+        --tb-scene: url("data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 332 100%22 width=%22332%22 height=%22100%22%3E%3Ccircle cx=%22231%22 cy=%2250%22 r=%2234%22 fill=%22%23f6d9a2%22 opacity=%221%22/%3E%3Ccircle cx=%22220%22 cy=%2241%22 r=%2230%22 fill=%22%2311252b%22 opacity=%221%22/%3E%3Ccircle cx=%22167%22 cy=%2227%22 r=%221.5%22 fill=%22%23f9e2b3%22 opacity=%220.86%22/%3E%3Ccircle cx=%22204%22 cy=%2215%22 r=%221%22 fill=%22%23f9e2b3%22 opacity=%220.86%22/%3E%3Ccircle cx=%22302%22 cy=%2234%22 r=%221.5%22 fill=%22%23f9e2b3%22 opacity=%220.86%22/%3E%3Ccircle cx=%22273%22 cy=%228%22 r=%220.9%22 fill=%22%23f9e2b3%22 opacity=%220.86%22/%3E%3Ccircle cx=%22112%22 cy=%2238%22 r=%221.2%22 fill=%22%23f9e2b3%22 opacity=%220.86%22/%3E%3Ccircle cx=%22188%22 cy=%2240%22 r=%220.7%22 fill=%22%23f9e2b3%22 opacity=%220.86%22/%3E%3Ccircle cx=%22319%22 cy=%2222%22 r=%221%22 fill=%22%23f9e2b3%22 opacity=%220.86%22/%3E%3Cpath d=%22M151 10v10M146 15h10M278 26v6m-3-3h6%22 stroke=%22%23f9e2b3%22 stroke-width=%221.1%22 opacity=%220.9%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M194 69H267V85H194Z%22 stroke=%22none%22 stroke-width=%220%22 opacity=%221%22 fill=%22%2311252b%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M47 74Q82 70 101 62L124 56 141 58 165 48 182 50 196 55 209 55 221 62 236 68 256 63 266 56 281 51 295 45 311 43 332 34V77Z%22 stroke=%22none%22 stroke-width=%220%22 opacity=%221%22 fill=%22%2337575b%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M95 72Q117 63 137 65L155 61 163 58 172 59 188 66 197 66 213 72 239 74 258 68 281 64 307 48 318 50 332 45V76Z%22 stroke=%22none%22 stroke-width=%220%22 opacity=%221%22 fill=%22%23427378%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M263 74l14-5 13-3 8-6 8 1 7-5 19-4v22Z%22 stroke=%22none%22 stroke-width=%220%22 opacity=%221%22 fill=%22%2321484e%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M23 75H332%22 stroke=%22%2321484e%22 stroke-width=%221%22 opacity=%220.75%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M23 77C105 73 128 80 199 77S269 78 332 76%22 stroke=%22%2383c2b9%22 stroke-width=%220.9%22 opacity=%220.58%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M212 77h32%22 stroke=%22%23f6d9a2%22 stroke-width=%221.8%22 opacity=%220.95%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M49 81C105 77 128 84 199 81S269 82 332 80%22 stroke=%22%2383c2b9%22 stroke-width=%220.9%22 opacity=%220.58%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M220 81h33%22 stroke=%22%23f6d9a2%22 stroke-width=%221.8%22 opacity=%220.95%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M15 85C105 81 128 88 199 85S269 86 332 84%22 stroke=%22%2383c2b9%22 stroke-width=%220.9%22 opacity=%220.58%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M217 85h22%22 stroke=%22%23f6d9a2%22 stroke-width=%221.8%22 opacity=%220.95%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M0 89C105 85 128 92 199 89S269 90 332 88%22 stroke=%22%2383c2b9%22 stroke-width=%220.9%22 opacity=%220.58%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M206 89h21%22 stroke=%22%23f6d9a2%22 stroke-width=%221.8%22 opacity=%220.95%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M39 93C105 89 128 96 199 93S269 94 332 92%22 stroke=%22%2383c2b9%22 stroke-width=%220.9%22 opacity=%220.58%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M203 93h24%22 stroke=%22%23f6d9a2%22 stroke-width=%221.8%22 opacity=%220.95%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M40 97C105 93 128 100 199 97S269 98 332 96%22 stroke=%22%2383c2b9%22 stroke-width=%220.9%22 opacity=%220.58%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M212 97h14%22 stroke=%22%23f6d9a2%22 stroke-width=%221.8%22 opacity=%220.95%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M93 100Q139 95 174 97T243 94Q266 93 285 85L294 83 306 76 315 75 332 67V100Z%22 stroke=%22none%22 stroke-width=%220%22 opacity=%221%22 fill=%22%2321484e%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M248 96Q286 92 306 80L332 73%22 stroke=%22%2337575b%22 stroke-width=%220.7%22 opacity=%220.8%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M260 97Q290 95 306 84L332 77%22 stroke=%22%2337575b%22 stroke-width=%220.7%22 opacity=%220.8%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M272 98Q294 98 306 88L332 81%22 stroke=%22%2337575b%22 stroke-width=%220.7%22 opacity=%220.8%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M284 99Q298 101 306 92L332 85%22 stroke=%22%2337575b%22 stroke-width=%220.7%22 opacity=%220.8%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M0 100Q32 96 59 95L77 93 93 87 107 85 119 86 126 82 142 86 151 91 183 98 193 100Z%22 stroke=%22none%22 stroke-width=%220%22 opacity=%221%22 fill=%22%23427378%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M0 100Q42 99 66 96L86 92 113 90 133 96 164 100Z%22 stroke=%22none%22 stroke-width=%220%22 opacity=%221%22 fill=%22%2321484e%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M161 84h27l-5 4h-15Z%22 stroke=%22none%22 stroke-width=%220%22 opacity=%221%22 fill=%22%23a6d6d1%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M174 84V50%22 stroke=%22%23a6d6d1%22 stroke-width=%221.25%22 opacity=%221%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M172 54L159 81H172Z%22 stroke=%22none%22 stroke-width=%220%22 opacity=%221%22 fill=%22%23a6d6d1%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M176 57L188 81H176Z%22 stroke=%22none%22 stroke-width=%220%22 opacity=%221%22 fill=%22%23f6d9a2%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E");
+        --tb-coast: url("data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 360 218%22 width=%22360%22 height=%22218%22%3E%3Cpath d=%22M85 82L306 20 316 48Z%22 stroke=%22none%22 stroke-width=%220%22 opacity=%220.055%22 fill=%22%23dfbb82%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M85 82L306 20%22 stroke=%22%23dfbb82%22 stroke-width=%220.75%22 opacity=%220.18%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M-18 164C47 158 94 153 143 174S256 189 378 119%22 stroke=%22%23709fa1%22 stroke-width=%220.98%22 opacity=%220.29%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M-18 168C47 163 94 158 143 177S256 192 378 125%22 stroke=%22%23709fa1%22 stroke-width=%220.98%22 opacity=%220.29%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M-18 172C47 168 94 163 143 180S256 195 378 131%22 stroke=%22%23709fa1%22 stroke-width=%220.98%22 opacity=%220.29%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M-18 176C47 173 94 168 143 183S256 198 378 137%22 stroke=%22%23709fa1%22 stroke-width=%220.98%22 opacity=%220.29%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M-18 180C47 178 94 173 143 186S256 201 378 143%22 stroke=%22%23709fa1%22 stroke-width=%220.98%22 opacity=%220.29%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M-18 184C47 183 94 178 143 189S256 204 378 149%22 stroke=%22%23709fa1%22 stroke-width=%220.98%22 opacity=%220.29%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M-18 188C47 188 94 183 143 192S256 207 378 155%22 stroke=%22%23709fa1%22 stroke-width=%220.98%22 opacity=%220.29%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M-18 192C47 193 94 188 143 195S256 210 378 161%22 stroke=%22%23709fa1%22 stroke-width=%220.98%22 opacity=%220.29%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M-18 196C47 198 94 193 143 198S256 213 378 167%22 stroke=%22%23709fa1%22 stroke-width=%220.98%22 opacity=%220.29%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M-18 200C47 203 94 198 143 201S256 216 378 173%22 stroke=%22%23709fa1%22 stroke-width=%220.98%22 opacity=%220.29%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M-18 204C47 208 94 203 143 204S256 219 378 179%22 stroke=%22%23709fa1%22 stroke-width=%220.98%22 opacity=%220.29%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M-18 208C47 213 94 208 143 207S256 222 378 185%22 stroke=%22%23709fa1%22 stroke-width=%220.98%22 opacity=%220.29%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M-18 212C47 218 94 213 143 210S256 225 378 191%22 stroke=%22%23709fa1%22 stroke-width=%220.98%22 opacity=%220.29%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M-18 216C47 223 94 218 143 213S256 228 378 197%22 stroke=%22%23709fa1%22 stroke-width=%220.98%22 opacity=%220.29%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M-7 177C60 139 82 174 162 144S247 107 367 153%22 stroke=%22%234c8186%22 stroke-width=%221.1%22 opacity=%220.4%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M-7 182C60 145 82 178 162 148S247 113 367 156%22 stroke=%22%234c8186%22 stroke-width=%221.1%22 opacity=%220.4%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M-7 187C60 151 82 182 162 152S247 119 367 159%22 stroke=%22%234c8186%22 stroke-width=%221.1%22 opacity=%220.4%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M-7 192C60 157 82 186 162 156S247 125 367 162%22 stroke=%22%234c8186%22 stroke-width=%221.1%22 opacity=%220.4%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M-7 197C60 163 82 190 162 160S247 131 367 165%22 stroke=%22%234c8186%22 stroke-width=%221.1%22 opacity=%220.4%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M-7 202C60 169 82 194 162 164S247 137 367 168%22 stroke=%22%234c8186%22 stroke-width=%221.1%22 opacity=%220.4%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M-7 207C60 175 82 198 162 168S247 143 367 171%22 stroke=%22%234c8186%22 stroke-width=%221.1%22 opacity=%220.4%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M-7 212C60 181 82 202 162 172S247 149 367 174%22 stroke=%22%234c8186%22 stroke-width=%221.1%22 opacity=%220.4%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M-7 217C60 187 82 206 162 176S247 155 367 177%22 stroke=%22%234c8186%22 stroke-width=%221.1%22 opacity=%220.4%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M-7 222C60 193 82 210 162 180S247 161 367 180%22 stroke=%22%234c8186%22 stroke-width=%221.1%22 opacity=%220.4%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M-7 227C60 199 82 214 162 184S247 167 367 183%22 stroke=%22%234c8186%22 stroke-width=%221.1%22 opacity=%220.4%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M-7 232C60 205 82 218 162 188S247 173 367 186%22 stroke=%22%234c8186%22 stroke-width=%221.1%22 opacity=%220.4%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M0 159L13 154 25 147 36 148 48 141 64 141 78 133 96 135 107 145 125 146 138 153 0 172Z%22 stroke=%22none%22 stroke-width=%220%22 opacity=%220.15%22 fill=%22%234c8186%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M0 159L13 154 25 147 36 148 48 141 64 141 78 133 96 135 107 145 125 146 138 153%22 stroke=%22%2394b9b6%22 stroke-width=%221.3%22 opacity=%220.43%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M68 136L74 91H87L93 135Z%22 stroke=%22none%22 stroke-width=%220%22 opacity=%220.43%22 fill=%22%2394b9b6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M82 91H87L93 135 85 134Z%22 stroke=%22none%22 stroke-width=%220%22 opacity=%220.55%22 fill=%22%234c8186%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M70 90H91M72 87H89M75 86V80H86V86M72 78L81 71 89 78ZM81 71V67%22 stroke=%22%2394b9b6%22 stroke-width=%221.55%22 opacity=%220.7%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Ccircle cx=%2280.7%22 cy=%2282.8%22 r=%223%22 fill=%22%23e7b976%22 opacity=%220.95%22/%3E%3Ccircle cx=%2280.7%22 cy=%2282.8%22 r=%227%22 fill=%22%23e7b976%22 opacity=%220.17%22/%3E%3Cpath d=%22M79 102v3m-1 8v4m-1 11v4%22 stroke=%22%23123b3e%22 stroke-width=%222%22 opacity=%220.9%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M145 113H206%22 stroke=%22%23709fa1%22 stroke-width=%220.8%22 opacity=%220.23%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M161 110H213%22 stroke=%22%23709fa1%22 stroke-width=%220.8%22 opacity=%220.23%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M177 107H220%22 stroke=%22%23709fa1%22 stroke-width=%220.8%22 opacity=%220.23%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M193 104H227%22 stroke=%22%23709fa1%22 stroke-width=%220.8%22 opacity=%220.23%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M233 76q5-1 9 2 3-5 9-5M258 65q3 0 6 2 2-4 6-4%22 stroke=%22%2394b9b6%22 stroke-width=%221.3%22 opacity=%220.42%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E");
+        --mermaid-theme: dark;
+    }
+}
+/* TIDEBOOK_DARK_END */
+
+/* 03   阅读区。沿用 Typora 设置的基础字号，工具栏保留系统字体。 */
+body { margin: 0; color: var(--text-color); background-color: var(--bg-color); }
+/* 正文仍然使用霞鹜文楷。只有常规字重时，加一层极细的同色笔画。
+   在同名 .user.css 中可设 :root { --reading-stroke: 0px; } 关闭补笔。 */
+:root {
+    --reading-weight: 500;
+    --reading-stroke: .013em;
+}
+#write :is(p, li, blockquote, dd, td) {
+    font-weight: var(--reading-weight);
+    -webkit-text-stroke-width: var(--reading-stroke);
+    -webkit-text-stroke-color: currentColor;
+}
+#write :is(h1,h2,h3,h4,h5,h6) > p { font-weight: inherit; display: inline; }
+#write :is(h1,h2,h3,h4,h5,h6) > p,
+#write :is(strong,b,code,tt,kbd,pre,.md-fences,.md-toc,.md-alert-text,.md-math,.md-inline-math,.MathJax,svg,input,button) {
+    -webkit-text-stroke-width: 0;
+}
+#write :is(.md-fences, .CodeMirror, code, tt) { font-weight: 400; }
+@media print { :root { --reading-stroke: 0px; --reading-weight: 400; } }
+
+#write {
+    box-sizing: border-box;
+    margin: 0 auto;
+    max-width: var(--tb-width);
+    padding: 1.75rem var(--tb-gutter) 7rem;
+    font-family: var(--tb-kai) !important;
+    font-size: var(--tb-size);
+    line-height: var(--tb-leading);
+    overflow-wrap: break-word;
+    color: var(--tb-ink);
+    caret-color: var(--tb-rust);
+}
+#write ::selection { background: var(--tb-selection); }
+#write :is(p, ul, ol, dl, table, figure) { margin-block: .85em; }
+#write :is(blockquote, li, td, th, dd) > :first-child { margin-top: 0; }
+#write :is(blockquote, li, td, th, dd) > :last-child { margin-bottom: 0; }
+#write :is(h1,h2,h3,h4,h5,h6) {
+    font-family: var(--tb-mixed);
+    color: var(--tb-title);
+    font-weight: 700;
+    text-align: start;
+    line-height: 1.45;
+    margin-block: 1.7em .55em;
+    padding: 0;
+    border: 0;
+    break-after: avoid;
+    overflow-wrap: anywhere;
+}
+#write :is(h1,h2,h3,h4,h5,h6) :is(strong, em) { color: inherit; }
+#write :is(h1,h2,h3,h4,h5,h6) > p { display: inline; margin: 0; }
+#write > :is(h1,h2,h3,h4,h5,h6):first-child { margin-top: 0; }
+#write h1 {
+    font-size: 2.05rem;
+    letter-spacing: .012em;
+    border-bottom: 1px solid var(--tb-water);
+    margin: 1.6em 0 .75em;
+    padding-block: .38em;
+}
+#write > h1:first-of-type {
+    box-sizing: border-box;
+    min-height: 5.45rem;
+    margin-top: 0;
+    padding: .67em calc(var(--tb-art-width) + .45rem) .46em 0;
+    background: var(--tb-scene) right bottom / var(--tb-art-width) auto no-repeat;
+}
+/* 章号和细分隔线使用同一组低饱和层级色。 */
+#write h2 { --tb-num: var(--tb-level-2); }
+#write h3 { --tb-num: var(--tb-level-3); }
+#write h4 { --tb-num: var(--tb-level-4); }
+#write h5 { --tb-num: var(--tb-level-5); }
+#write h6 { --tb-num: var(--tb-level-6); }
+#write h2 { font-size: 1.57rem; margin-top: 1.65em; }
+#write h3 { font-size: 1.32rem; }
+#write h4 { font-size: 1.27rem; }
+#write h5 { font-size: 1.22rem; }
+#write h6 { font-size: 1.2rem; color: var(--tb-quiet); }
+#write :is(h1,h2,h3,h4,h5) + :is(h2,h3,h4,h5,h6) { margin-top: .92em; }
+@media screen and (max-width: 840px) {
+    #write { --tb-gutter: 1.5rem; }
+    #write h1 { font-size: 1.8rem; }
+    #write > h1:first-of-type { --tb-art-width: min(29%, 11rem); min-height: 0; }
+}
+@media screen and (max-width: 600px) {
+    #write { --tb-gutter: 1.1rem; }
+    #write > h1:first-of-type { background: none; padding-right: 0; }
+    #write h2 { font-size: 1.4rem; }
+}
+
+/* 04   H1 为书名。H2 到 H6 依次编号，换 H1 重置。
+   计数在标题或大纲节点上完成。显示层不改写标题，也不占用展开按钮。
+   文档、侧栏、[TOC] 使用不同计数器，因此相互独立。
+   建议标题逐级使用，跳过的层级按 0 显示。 */
+/* 正文 */
+#write, #write h1 {
+    counter-reset: tb-b2 tb-b3 tb-b4 tb-b5 tb-b6;
+}
+#write h2 {
+    counter-increment: tb-b2;
+    counter-reset: tb-b3 tb-b4 tb-b5 tb-b6;
+    --tb-id: counter(tb-b2);
+}
+#write h3 {
+    counter-increment: tb-b3;
+    counter-reset: tb-b4 tb-b5 tb-b6;
+    --tb-id: counter(tb-b2) "." counter(tb-b3);
+}
+#write h4 {
+    counter-increment: tb-b4;
+    counter-reset: tb-b5 tb-b6;
+    --tb-id: counter(tb-b2) "." counter(tb-b3) "." counter(tb-b4);
+}
+#write h5 {
+    counter-increment: tb-b5;
+    counter-reset: tb-b6;
+    --tb-id: counter(tb-b2) "." counter(tb-b3) "." counter(tb-b4) "." counter(tb-b5);
+}
+#write h6 {
+    counter-increment: tb-b6;
+    --tb-id: counter(tb-b2) "." counter(tb-b3) "." counter(tb-b4) "." counter(tb-b5) "." counter(tb-b6);
+}
+
+/* 侧栏 */
+:is(#outline-content,.outline-content), .outline-h1 {
+    counter-reset: tb-n2 tb-n3 tb-n4 tb-n5 tb-n6;
+}
+.outline-h2 {
+    counter-increment: tb-n2;
+    counter-reset: tb-n3 tb-n4 tb-n5 tb-n6;
+    --tb-id: counter(tb-n2);
+}
+.outline-h3 {
+    counter-increment: tb-n3;
+    counter-reset: tb-n4 tb-n5 tb-n6;
+    --tb-id: counter(tb-n2) "." counter(tb-n3);
+}
+.outline-h4 {
+    counter-increment: tb-n4;
+    counter-reset: tb-n5 tb-n6;
+    --tb-id: counter(tb-n2) "." counter(tb-n3) "." counter(tb-n4);
+}
+.outline-h5 {
+    counter-increment: tb-n5;
+    counter-reset: tb-n6;
+    --tb-id: counter(tb-n2) "." counter(tb-n3) "." counter(tb-n4) "." counter(tb-n5);
+}
+.outline-h6 {
+    counter-increment: tb-n6;
+    --tb-id: counter(tb-n2) "." counter(tb-n3) "." counter(tb-n4) "." counter(tb-n5) "." counter(tb-n6);
+}
+
+/* 目录 */
+.md-toc-content, .md-toc-h1 {
+    counter-reset: tb-t2 tb-t3 tb-t4 tb-t5 tb-t6;
+}
+.md-toc-h2 {
+    counter-increment: tb-t2;
+    counter-reset: tb-t3 tb-t4 tb-t5 tb-t6;
+    --tb-id: counter(tb-t2);
+}
+.md-toc-h3 {
+    counter-increment: tb-t3;
+    counter-reset: tb-t4 tb-t5 tb-t6;
+    --tb-id: counter(tb-t2) "." counter(tb-t3);
+}
+.md-toc-h4 {
+    counter-increment: tb-t4;
+    counter-reset: tb-t5 tb-t6;
+    --tb-id: counter(tb-t2) "." counter(tb-t3) "." counter(tb-t4);
+}
+.md-toc-h5 {
+    counter-increment: tb-t5;
+    counter-reset: tb-t6;
+    --tb-id: counter(tb-t2) "." counter(tb-t3) "." counter(tb-t4) "." counter(tb-t5);
+}
+.md-toc-h6 {
+    counter-increment: tb-t6;
+    --tb-id: counter(tb-t2) "." counter(tb-t3) "." counter(tb-t4) "." counter(tb-t5) "." counter(tb-t6);
+}
+
+:is(.outline-h2,.outline-h3,.outline-h4,.outline-h5,.outline-h6) > .outline-item > .outline-label::before,
+:is(.outline-h2,.outline-h3,.outline-h4,.outline-h5,.outline-h6) > .outline-label::before,
+:is(.md-toc-h2,.md-toc-h3,.md-toc-h4,.md-toc-h5,.md-toc-h6) .md-toc-inner::before {
+    content: var(--tb-id);
+    font-family: var(--monospace);
+    font-weight: 500;
+    font-size: inherit !important;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    margin-inline-end: .67em;
+    color: var(--tb-nav-id, var(--tb-water));
+}
+#write :is(h2,h3,h4,h5,h6)::before,
+#write :is(h2,h3,h4,h5,h6).md-heading.md-focus::before {
+    content: var(--tb-id) !important;
+    position: static;
+    display: inline;
+    float: none;
+    visibility: visible;
+    background: none;
+    color: var(--tb-num, var(--tb-quiet));
+    font-family: var(--monospace);
+    font-size: inherit !important;
+    font-weight: inherit;
+    line-height: inherit;
+    font-variant-numeric: tabular-nums;
+    vertical-align: baseline;
+    white-space: nowrap;
+    pointer-events: none;
+    border: 0;
+    border-radius: 0;
+    border-inline-end: 1px solid var(--tb-line);
+    border-inline-end-color: color-mix(in srgb, currentColor 44%, transparent);
+    padding: 0;
+    padding-inline-end: .62em;
+    margin: 0;
+    margin-inline-end: .62em;
+    -webkit-text-stroke-width: 0;
+}
+
+.on-focus-mode #write :is(h2,h3,h4,h5,h6):not(.md-focus):not(.md-focus-container) {
+    --tb-num: var(--blur-text-color);
+}
+#write .md-toc { margin-block: 1.5em; }
+#write .md-toc-content { font-family: var(--tb-mixed); line-height: 1.9; font-size: .93em; }
+#write .md-toc-content .md-toc-inner { color: var(--tb-ink); text-decoration: none; }
+#write .md-toc-content .md-toc-inner:hover { color: var(--tb-rust); }
+
+/* 05   灯塔侧栏。展开、折叠、文件类型等图标保留 Typora 字体。 */
+#typora-sidebar, .typora-export-sidebar {
+    color-scheme: dark;
+    --control-text-color: var(--tb-nav);
+    --text-color: var(--tb-nav);
+    --item-hover-bg-color: var(--tb-deep);
+    --item-hover-text-color: var(--tb-salt);
+    --active-file-text-color: var(--tb-salt);
+    --active-file-bg-color: var(--tb-dock);
+    --active-file-border-color: var(--tb-lamp);
+    --primary-color: var(--tb-lamp);
+    --meta-content-color: var(--tb-ordinates);
+    --window-border: 1px solid rgba(191,224,218,.16);
+    color: var(--tb-nav);
+    background: var(--tb-rail) var(--tb-coast) no-repeat center bottom;
+    background-size: min(100%, 26rem) auto;
+    font-family: var(--tb-mixed);
+}
+#typora-sidebar :is(.sidebar-content, .sidebar-tabs, #outline-content, #file-library) {
+    background-color: transparent;
+}
+#typora-sidebar :is(.sidebar-tab, .file-node-title, .file-list-item-file-name, .file-list-item-time,
+                    .file-list-item-parent-loc, .file-list-item-summary, .file-tree-node .file-node-title),
+:is(#outline-content,.outline-content) :is(.outline-item,.outline-label),
+:is(#outline-content,.outline-content) .outline-label :is(code, strong, mark, em) {
+    font-family: var(--tb-mixed) !important;
+}
+#typora-sidebar .sidebar-tab { color: var(--tb-ordinates); }
+#typora-sidebar :is(.sidebar-tab.active, .sidebar-tab:hover, .sidebar-tab.active .sidebar-tab-btn) {
+    color: var(--tb-salt);
+    border-color: var(--tb-lamp);
+}
+#typora-sidebar :is(.file-list-item-summary, .file-list-item-parent-loc, .file-list-item-time) { color: var(--tb-ordinates); }
+#typora-sidebar :is(.file-node-content,.file-list-item-file-name) { color: var(--tb-nav); }
+#typora-sidebar :is(.file-node-content:hover,.file-list-item:hover) { background-color: var(--tb-deep); }
+#typora-sidebar :is(.file-node-content.active,.file-list-item.active) {
+    color: var(--tb-salt);
+    background-color: var(--tb-dock);
+    box-shadow: inset 2px 0 var(--tb-lamp);
+}
+#typora-sidebar :is(input, textarea) { color: var(--tb-salt); caret-color: var(--tb-lamp); }
+:is(#outline-content,.outline-content) {
+    font-family: var(--tb-mixed);
+    color: var(--tb-nav);
+    --tb-nav-id: var(--tb-ordinates);
+}
+:is(#outline-content,.outline-content) .outline-item {
+    font-size: .94rem;
+    line-height: 1.54;
+    padding-block: .34em;
+    padding-right: .5em;
+    margin-block: .1em;
+    border-radius: .25rem;
+}
+:is(#outline-content,.outline-content) .outline-label {
+    color: inherit;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    white-space: normal;
+    word-break: normal;
+}
+:is(#outline-content,.outline-content) .outline-expander { color: var(--tb-ordinates); }
+:is(#outline-content,.outline-content) .outline-h1 > .outline-item {
+    font-size: 1.07rem;
+    font-weight: 700;
+    color: var(--tb-salt);
+    margin-bottom: .65rem;
+}
+:is(#outline-content,.outline-content) .outline-h2 > .outline-item {
+    margin-top: .65em;
+    color: var(--tb-salt);
+    font-weight: 600;
+    font-size: .99rem;
+}
+:is(#outline-content,.outline-content) .outline-item:hover {
+    background-color: var(--tb-deep);
+    margin-inline: 0;
+    border-inline: 0;
+    color: var(--tb-salt);
+}
+:is(#outline-content,.outline-content) :is(.outline-item-active, .outline-active) > .outline-item,
+:is(#outline-content,.outline-content) .outline-item:is(.outline-active, .outline-item-active) {
+    --tb-nav-id: var(--tb-lamp);
+    color: var(--tb-salt);
+    box-shadow: inset 3px 0 var(--tb-lamp);
+    background-color: var(--tb-dock);
+}
+:is(#outline-content,.outline-content) .outline-label.outline-active,
+:is(#outline-content,.outline-content) .outline-active > .outline-label {
+    --tb-nav-id: var(--tb-lamp);
+    color: var(--tb-salt);
+    font-weight: 650;
+}
+@supports selector(.outline-item:has(> .outline-active)) {
+    :is(#outline-content,.outline-content) .outline-item:has(> .outline-active) {
+        background-color: var(--tb-dock);
+        box-shadow: inset 3px 0 var(--tb-lamp);
+    }
+}
+
+/* 06   纸面批注、行内标记 */
+#write strong { font-weight: 700; color: var(--tb-water); }
+#write em { color: var(--tb-rust); }
+#write :is(s,del) { color: var(--tb-quiet); text-decoration-thickness: 1px; }
+#write mark {
+    color: inherit;
+    background: linear-gradient(transparent 50%, var(--tb-highlight) 50%, var(--tb-highlight) 95%, transparent 95%);
+    padding: 0 .09em;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+#write a {
+    color: var(--tb-water);
+    text-decoration: underline;
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 1px;
+    text-underline-offset: .23em;
+}
+#write a:hover { color: var(--tb-rust); }
+#write :is(kbd, samp) { font: .84em/1.35 var(--monospace); }
+#write kbd {
+    border: 1px solid var(--tb-line);
+    border-bottom-width: 2px;
+    background: var(--tb-panel);
+    padding: .1em .4em;
+    border-radius: .3em;
+    color: var(--tb-title);
+}
+#write :is(code,tt) {
+    background: var(--tb-surf);
+    color: var(--tb-water);
+    font-family: var(--monospace) !important;
+    font-size: .86em;
+    padding: .1em .31em;
+    margin-inline: .07em;
+    border-radius: .24em;
+    overflow-wrap: anywhere;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+#write pre :is(code, tt) {
+    background: transparent;
+    color: inherit;
+    font-size: inherit;
+    margin: 0;
+    padding: 0;
+    overflow-wrap: normal;
+}
+/* 普通引用只留下细线，装饰不占用文本的第一行。 */
+#write blockquote {
+    margin: 1.13em 0;
+    padding: .74em 1.08em;
+    border: 0;
+    border-inline-start: 3px solid var(--tb-callout-fg, var(--tb-quiet));
+    border-radius: 0 .35rem .35rem 0;
+    color: var(--tb-ink);
+    background-color: var(--tb-callout-bg, var(--tb-note));
+    line-height: 1.76;
+}
+#write blockquote::before { content: none; }
+#write blockquote blockquote {
+    margin-block: .5em;
+    background-color: transparent;
+    border-color: var(--tb-line);
+    padding-block: .16em;
+}
+
+/* Typora 提示块和常见导出结构。标题行继续使用原有图标及本地化标题。 */
+#write :is(.md-alert-note, .markdown-alert-note, [md-alert="note" i], [data-alert-type="note" i], .md-alert[type="note" i]) {
+    --tb-callout-bg: var(--tb-note-paper);
+    --tb-callout-fg: var(--tb-note-accent);
+}
+#write :is(.md-alert-tip, .markdown-alert-tip, [md-alert="tip" i], [data-alert-type="tip" i], .md-alert[type="tip" i]) {
+    --tb-callout-bg: var(--tb-tip-paper);
+    --tb-callout-fg: var(--tb-tip-accent);
+}
+#write :is(.md-alert-important, .markdown-alert-important, [md-alert="important" i], [data-alert-type="important" i], .md-alert[type="important" i]) {
+    --tb-callout-bg: var(--tb-important-paper);
+    --tb-callout-fg: var(--tb-important-accent);
+}
+#write :is(.md-alert-warning, .markdown-alert-warning, [md-alert="warning" i], [data-alert-type="warning" i], .md-alert[type="warning" i]) {
+    --tb-callout-bg: var(--tb-warning-paper);
+    --tb-callout-fg: var(--tb-warning-accent);
+}
+#write :is(.md-alert-caution, .markdown-alert-caution, [md-alert="caution" i], [data-alert-type="caution" i], .md-alert[type="caution" i]) {
+    --tb-callout-bg: var(--tb-caution-paper);
+    --tb-callout-fg: var(--tb-caution-accent);
+}
+@supports selector(.md-alert:has(> .md-alert-text)) {
+    #write :is(.md-alert, blockquote, .markdown-alert):has(> .md-alert-text-note, > .md-alert-text > .md-alert-text-note, > p:first-child > .md-alert-text-note) {
+        --tb-callout-bg: var(--tb-note-paper);
+        --tb-callout-fg: var(--tb-note-accent);
+    }
+    #write :is(.md-alert, blockquote, .markdown-alert):has(> .md-alert-text-tip, > .md-alert-text > .md-alert-text-tip, > p:first-child > .md-alert-text-tip) {
+        --tb-callout-bg: var(--tb-tip-paper);
+        --tb-callout-fg: var(--tb-tip-accent);
+    }
+    #write :is(.md-alert, blockquote, .markdown-alert):has(> .md-alert-text-important, > .md-alert-text > .md-alert-text-important, > p:first-child > .md-alert-text-important) {
+        --tb-callout-bg: var(--tb-important-paper);
+        --tb-callout-fg: var(--tb-important-accent);
+    }
+    #write :is(.md-alert, blockquote, .markdown-alert):has(> .md-alert-text-warning, > .md-alert-text > .md-alert-text-warning, > p:first-child > .md-alert-text-warning) {
+        --tb-callout-bg: var(--tb-warning-paper);
+        --tb-callout-fg: var(--tb-warning-accent);
+    }
+    #write :is(.md-alert, blockquote, .markdown-alert):has(> .md-alert-text-caution, > .md-alert-text > .md-alert-text-caution, > p:first-child > .md-alert-text-caution) {
+        --tb-callout-bg: var(--tb-caution-paper);
+        --tb-callout-fg: var(--tb-caution-accent);
+    }
+}
+#write :is(.md-alert, .md-alert-note, .md-alert-tip, .md-alert-warning, .md-alert-important, .md-alert-caution, .markdown-alert, [md-alert], [data-alert-type]) {
+    margin: 1.1em 0;
+    padding: .66em 1.08em .78em;
+    border: 0;
+    border-inline-start: 3px solid var(--tb-callout-fg, var(--tb-water)) !important;
+    border-radius: 0 .36rem .36rem 0;
+    background: var(--tb-callout-bg, var(--tb-surf)) !important;
+    color: var(--tb-ink);
+    line-height: 1.72;
+}
+#write :is(.md-alert, .md-alert-note, .md-alert-tip, .md-alert-warning, .md-alert-important, .md-alert-caution, .markdown-alert, [md-alert], [data-alert-type]) > :first-child { margin-top: 0; }
+#write :is(.md-alert, .md-alert-note, .md-alert-tip, .md-alert-warning, .md-alert-important, .md-alert-caution, .markdown-alert, [md-alert], [data-alert-type]) > :last-child { margin-bottom: 0; }
+#write :is(.md-alert, .md-alert-note, .md-alert-tip, .md-alert-warning, .md-alert-important, .md-alert-caution, .markdown-alert, [md-alert], [data-alert-type]) > p { background: transparent; }
+#write :is(.md-alert, .md-alert-note, .md-alert-tip, .md-alert-warning, .md-alert-important, .md-alert-caution, .markdown-alert, [md-alert], [data-alert-type]) :is(.md-alert-text, .md-alert-text-container, .markdown-alert-title, [class^="md-alert-text-"]) {
+    font-family: var(--tb-mixed);
+    color: var(--tb-callout-fg, var(--tb-water)) !important;
+    font-weight: 600;
+}
+#write :is(.md-alert, .md-alert-note, .md-alert-tip, .md-alert-warning, .md-alert-important, .md-alert-caution, .markdown-alert, [md-alert], [data-alert-type]) > :is(.md-alert-text, .markdown-alert-title) {
+    font-size: .93em;
+    margin: 0;
+    line-height: 1.5;
+}
+#write :is(.md-alert, .md-alert-note, .md-alert-tip, .md-alert-warning, .md-alert-important, .md-alert-caution, .markdown-alert, [md-alert], [data-alert-type]) > :is(.md-alert-text, .markdown-alert-title) + p { margin-top: .22em; }
+#write :is(.md-alert, .md-alert-note, .md-alert-tip, .md-alert-warning, .md-alert-important, .md-alert-caution, .markdown-alert, [md-alert], [data-alert-type]) .md-alert-text svg { color: inherit; vertical-align: -.13em; }
+#write :is(.md-alert, .md-alert-note, .md-alert-tip, .md-alert-warning, .md-alert-important, .md-alert-caution, .markdown-alert, [md-alert], [data-alert-type]) .md-alert-text svg:not([fill="none"]) { fill: currentColor; }
+/* 列表的左缘与章号齐平。每层各自预留标记宽度，正文换行时不侵入左栏。 */
+#write :is(ul, ol) {
+    --list-inset: 1.82em;
+    padding-inline-start: var(--list-inset) !important;
+    margin-inline-start: 0;
+    list-style-position: outside;
+}
+#write li {
+    margin-inline-start: 0;
+    padding-inline-start: 0;
+    line-height: 1.8;
+}
+#write li > :is(ul,ol) { margin-block: .14em; }
+#write li + li { margin-top: .22em; }
+#write li::marker {
+    color: var(--tb-water);
+    font-family: var(--monospace);
+    font-size: inherit;
+    font-variant-numeric: tabular-nums;
+}
+#write li > p { line-height: inherit; }
+#write li > p:first-child { margin-top: 0 !important; }
+#write ol { --list-inset: 2.45em; }
+/* 只对常规 Markdown 有序列表排版。自定义起始值、倒序与手工指定的值仍交给原生序号。 */
+@supports selector(ol:has(> li)) {
+    #write ol:where(:not([reversed], [type], [start]:not([start="1"]), :has(> li[value]))) {
+        counter-reset: note-step;
+        --list-inset: 1.82em;
+    }
+    #write ol:has(> li:nth-child(10)) { --list-inset: 2.38em; }
+    #write ol:has(> li:nth-child(100)) { --list-inset: 3em; }
+    #write ol:has(> li:nth-child(1000)) { --list-inset: 3.68em; }
+    #write ol:where(:not([reversed], [type], [start]:not([start="1"]), :has(> li[value]))) > li {
+        counter-increment: note-step;
+        position: relative;
+    }
+    #write ol:where(:not([reversed], [type], [start]:not([start="1"]), :has(> li[value]))) > li:not(.md-task-list-item,.task-list-item)::marker {
+        color: transparent;
+        font-size: 0;
+        content: "";
+    }
+    #write ol:where(:not([reversed], [type], [start]:not([start="1"]), :has(> li[value]))) > li:not(.md-task-list-item,.task-list-item)::before {
+        content: counter(note-step) ".";
+        position: absolute;
+        inset-inline-start: calc(0em - var(--list-inset));
+        top: 0;
+        width: var(--list-inset);
+        margin: 0;
+        padding: 0;
+        text-align: start;
+        text-indent: 0;
+        color: var(--tb-water);
+        font-family: var(--monospace);
+        font-variant-numeric: tabular-nums;
+        font-size: inherit;
+        font-weight: 500;
+        line-height: inherit;
+        white-space: nowrap;
+        -webkit-text-stroke-width: 0;
+        pointer-events: none;
+        user-select: none;
+    }
+}
+/* 任务框跟随首行文字，长行换行、嵌套和多段任务均保留原生点击区域。 */
+#write li:is(.md-task-list-item, .task-list-item) {
+    --tb-task-leading: 1.8;
+    --tb-check-size: max(18px, 1.04em);
+    position: relative;
+    list-style-type: none;
+    line-height: var(--tb-task-leading);
+    padding-inline-start: 0;
+}
+#write li:is(.md-task-list-item, .task-list-item) > :is(p, label) {
+    font-size: inherit;
+    line-height: inherit;
+}
+#write li:is(.md-task-list-item, .task-list-item) > :is(input, label) + p,
+#write li:is(.md-task-list-item, .task-list-item) > p:first-child { margin-top: 0 !important; }
+#write li:is(.md-task-list-item, .task-list-item) > input[type="checkbox"],
+#write li:is(.md-task-list-item, .task-list-item) > :is(label, p) > input[type="checkbox"]:first-child {
+    font: inherit !important;
+    position: absolute !important;
+    inset: auto !important;
+    inset-inline-start: calc(0em - var(--list-inset, 1.82em)) !important;
+    top: calc(var(--tb-task-leading) * .5em) !important;
+    transform: translateY(-50%) !important;
+    box-sizing: border-box;
+    width: var(--tb-check-size) !important;
+    height: var(--tb-check-size) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-appearance: none;
+    appearance: none;
+    border: max(1.5px, .1em) solid var(--tb-quiet);
+    border-radius: .28em;
+    background: var(--tb-page) no-repeat center / 84% 84%;
+    cursor: pointer;
+    opacity: 1;
+    z-index: 1;
+}
+#write li:is(.md-task-list-item, .task-list-item) input[type="checkbox"]::before,
+#write li:is(.md-task-list-item, .task-list-item) input[type="checkbox"]::after { content: none; }
+#write li:is(.md-task-list-item, .task-list-item) input[type="checkbox"]:hover { border-color: var(--tb-water); }
+#write li:is(.md-task-list-item, .task-list-item) input[type="checkbox"]:focus-visible {
+    outline: 2px solid var(--tb-water);
+    outline-offset: 3px;
+}
+#write li:is(.md-task-list-item, .task-list-item) input[type="checkbox"]:checked,
+#write li.task-list-done > input[type="checkbox"],
+#write li.task-list-done > :is(p,label) > input[type="checkbox"]:first-child {
+    border-color: var(--tb-water) !important;
+    background-color: var(--tb-water) !important;
+    background-image: var(--tb-tick) !important;
+}
+#write li.task-list-done > :is(p,label) { color: var(--tb-quiet); }
+@media (forced-colors: active) {
+    #write li:is(.md-task-list-item, .task-list-item) input[type="checkbox"] {
+        appearance: auto !important;
+        background: none !important;
+    }
+}
+#write hr {
+    border: 0;
+    height: 1.1rem;
+    margin: 2rem auto;
+    background: var(--tb-break) center/2.2rem auto no-repeat,
+        linear-gradient(var(--tb-line),var(--tb-line)) left center/calc(50% - 2rem) 1px no-repeat,
+        linear-gradient(var(--tb-line),var(--tb-line)) right center/calc(50% - 2rem) 1px no-repeat;
+}
+#write img { max-width: 100%; border-radius: .22rem; }
+#write :is(figcaption, .md-image > .md-meta) { font-size: .88em; color: var(--tb-quiet); }
+#write :is(.md-footnote, sup.md-footnote) {
+    background: transparent;
+    color: var(--tb-rust);
+    font-family: var(--monospace);
+    font-size: .76em;
+}
+#write .footnotes { border-top: 1px solid var(--tb-line); color: var(--tb-quiet); font-size: .92em; }
+#write .md-math-block { overflow-x: auto; color: var(--tb-title); }
+#write .md-inline-math { color: var(--tb-sapphire); }
+
+/* 07   表格。保留单元格本身的对齐设置。 */
+#write table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: .94em;
+    font-family: var(--tb-mixed);
+    line-height: 1.65;
+    font-variant-numeric: tabular-nums;
+    border-block: 1px solid var(--tb-water);
+    color: var(--tb-ink);
+}
+#write table :is(th,td) {
+    padding: .56em .85em;
+    border: 0;
+    border-bottom: 1px solid var(--tb-line);
+    overflow-wrap: anywhere;
+}
+#write table th {
+    background: var(--tb-surf);
+    color: var(--tb-title);
+    font-weight: 700;
+    border-bottom-color: var(--tb-water);
+}
+#write table th:not([align]) { text-align: start; }
+#write table tbody tr:nth-child(even) { background-color: var(--tb-panel); }
+#write table tbody tr:hover { background-color: var(--tb-surf); }
+#write table tbody tr:last-child td { border-bottom-color: var(--tb-water); }
+
+/* 08   代码。保留 CodeMirror 原生的滚动、行号、光标与语言输入功能。 */
+#write .md-fences, #write .md-fences .CodeMirror,
+#write .md-fences .CodeMirror pre, #typora-source .CodeMirror,
+#typora-source .CodeMirror pre, #write pre.md-meta-block {
+    font-family: var(--monospace) !important;
+}
+#write pre.md-meta-block {
+    background: var(--tb-panel);
+    color: var(--tb-quiet);
+    padding: 1rem 1.2rem;
+    border-radius: .28rem;
+    font-size: .87rem;
+    line-height: 1.65;
+}
+/* 语言标记来自代码块的语言属性。没有指定或尚未收录时使用通用代码图形。
+   图标仅使用本地 SVG，不加载网络字体或外部图标。 */
+#write .md-fences { --tb-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 width=%2224%22 height=%2224%22%3E%3Cpath d=%22M7 6l-6 6 6 6M17 6l6 6-6 6%22 stroke=%22%2382dfcf%22 stroke-width=%221.9%22 opacity=%221%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M14 3l-4 18%22 stroke=%22%23e2f4ef%22 stroke-width=%221.9%22 opacity=%221%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E"); }
+#write .md-fences:is(
+    [lang="go" i], [data-lang="go" i], [data-language="go" i],
+    [lang="golang" i], [data-lang="golang" i], [data-language="golang" i]
+) { --tb-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 width=%2224%22 height=%2224%22%3E%3Cpath d=%22M1 8h5M3 11h2m-4 3h4%22 stroke=%22%2395d4f5%22 stroke-width=%221.5%22 opacity=%221%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M14 8a4.7 5.7 0 1 0 0 5h-3%22 stroke=%22%2395d4f5%22 stroke-width=%222.2%22 opacity=%221%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M23 12a3.3 5.3 0 1 1-6.6 0 3.3 5.3 0 1 1 6.6 0%22 stroke=%22%2395d4f5%22 stroke-width=%222.1%22 opacity=%221%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E"); }
+#write .md-fences:is(
+    [lang="python" i], [data-lang="python" i], [data-language="python" i],
+    [lang="py" i], [data-lang="py" i], [data-language="py" i],
+    [lang="python3" i], [data-lang="python3" i], [data-language="python3" i],
+    [lang="py3" i], [data-lang="py3" i], [data-language="py3" i],
+    [lang="ipython" i], [data-lang="ipython" i], [data-language="ipython" i]
+) { --tb-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 width=%2224%22 height=%2224%22%3E%3Cpath d=%22M5 8V5Q5 1 12 1T19 5V10Q19 12 16 12H9Q5 12 5 16V19Q1 19 1 14V12Q1 9 5 9H12V8Z%22 stroke=%22none%22 stroke-width=%220%22 opacity=%221%22 fill=%22%2395d4f5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Ccircle cx=%228.5%22 cy=%224.5%22 r=%221.1%22 fill=%22%23103436%22 opacity=%221%22/%3E%3Cg transform=%22rotate(180 12 12)%22%3E%3Cpath d=%22M5 8V5Q5 1 12 1T19 5V10Q19 12 16 12H9Q5 12 5 16V19Q1 19 1 14V12Q1 9 5 9H12V8Z%22 stroke=%22none%22 stroke-width=%220%22 opacity=%221%22 fill=%22%23f6c97e%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Ccircle cx=%228.5%22 cy=%224.5%22 r=%221.1%22 fill=%22%23103436%22 opacity=%221%22/%3E%3C/g%3E%3C/svg%3E"); }
+#write .md-fences:is(
+    [lang="javascript" i], [data-lang="javascript" i], [data-language="javascript" i],
+    [lang="js" i], [data-lang="js" i], [data-language="js" i],
+    [lang="mjs" i], [data-lang="mjs" i], [data-language="mjs" i],
+    [lang="cjs" i], [data-lang="cjs" i], [data-language="cjs" i],
+    [lang="node" i], [data-lang="node" i], [data-language="node" i],
+    [lang="nodejs" i], [data-lang="nodejs" i], [data-language="nodejs" i]
+) { --tb-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 width=%2224%22 height=%2224%22%3E%3Crect x=%222%22 y=%222%22 width=%2220%22 height=%2220%22 rx=%224%22 fill=%22%23f6c97e%22/%3E%3Ctext x=%2212%22 y=%2216.68%22 font-family=%22Arial, sans-serif%22 font-size=%2213%22 font-weight=%22bold%22 text-anchor=%22middle%22 fill=%22%23103436%22%3EJS%3C/text%3E%3C/svg%3E"); }
+#write .md-fences:is(
+    [lang="typescript" i], [data-lang="typescript" i], [data-language="typescript" i],
+    [lang="ts" i], [data-lang="ts" i], [data-language="ts" i],
+    [lang="mts" i], [data-lang="mts" i], [data-language="mts" i],
+    [lang="cts" i], [data-lang="cts" i], [data-language="cts" i]
+) { --tb-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 width=%2224%22 height=%2224%22%3E%3Crect x=%222%22 y=%222%22 width=%2220%22 height=%2220%22 rx=%224%22 fill=%22%2395d4f5%22/%3E%3Ctext x=%2212%22 y=%2216.68%22 font-family=%22Arial, sans-serif%22 font-size=%2213%22 font-weight=%22bold%22 text-anchor=%22middle%22 fill=%22%23103436%22%3ETS%3C/text%3E%3C/svg%3E"); }
+#write .md-fences:is(
+    [lang="jsx" i], [data-lang="jsx" i], [data-language="jsx" i],
+    [lang="react" i], [data-lang="react" i], [data-language="react" i]
+) { --tb-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 width=%2224%22 height=%2224%22%3E%3Cg transform=%22rotate(0 12 12)%22%3E%3Cpath d=%22M1 12a11 4 0 1 1 22 0 11 4 0 1 1-22 0%22 stroke=%22%2395d4f5%22 stroke-width=%221.25%22 opacity=%221%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/g%3E%3Cg transform=%22rotate(60 12 12)%22%3E%3Cpath d=%22M1 12a11 4 0 1 1 22 0 11 4 0 1 1-22 0%22 stroke=%22%2395d4f5%22 stroke-width=%221.25%22 opacity=%221%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/g%3E%3Cg transform=%22rotate(120 12 12)%22%3E%3Cpath d=%22M1 12a11 4 0 1 1 22 0 11 4 0 1 1-22 0%22 stroke=%22%2395d4f5%22 stroke-width=%221.25%22 opacity=%221%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/g%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%222.1%22 fill=%22%2395d4f5%22 opacity=%221%22/%3E%3C/svg%3E"); }
+#write .md-fences:is(
+    [lang="tsx" i], [data-lang="tsx" i], [data-language="tsx" i]
+) { --tb-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 width=%2224%22 height=%2224%22%3E%3Cg transform=%22rotate(0 12 12)%22%3E%3Cpath d=%22M1 12a11 4 0 1 1 22 0 11 4 0 1 1-22 0%22 stroke=%22%23ceb4f6%22 stroke-width=%221.25%22 opacity=%221%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/g%3E%3Cg transform=%22rotate(60 12 12)%22%3E%3Cpath d=%22M1 12a11 4 0 1 1 22 0 11 4 0 1 1-22 0%22 stroke=%22%23ceb4f6%22 stroke-width=%221.25%22 opacity=%221%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/g%3E%3Cg transform=%22rotate(120 12 12)%22%3E%3Cpath d=%22M1 12a11 4 0 1 1 22 0 11 4 0 1 1-22 0%22 stroke=%22%23ceb4f6%22 stroke-width=%221.25%22 opacity=%221%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/g%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%222.1%22 fill=%22%23ceb4f6%22 opacity=%221%22/%3E%3C/svg%3E"); }
+#write .md-fences:is(
+    [lang="vue" i], [data-lang="vue" i], [data-language="vue" i],
+    [lang="vuejs" i], [data-lang="vuejs" i], [data-language="vuejs" i]
+) { --tb-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 width=%2224%22 height=%2224%22%3E%3Cpath d=%22M0 3h5l7 12 7-12h5L12 23Z%22 stroke=%22none%22 stroke-width=%220%22 opacity=%221%22 fill=%22%2382dfcf%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M5 3h4l3 5 3-5h4l-7 12Z%22 stroke=%22none%22 stroke-width=%220%22 opacity=%221%22 fill=%22%2395d4f5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E"); }
+#write .md-fences:is(
+    [lang="json" i], [data-lang="json" i], [data-language="json" i],
+    [lang="jsonc" i], [data-lang="jsonc" i], [data-language="jsonc" i],
+    [lang="json5" i], [data-lang="json5" i], [data-language="json5" i],
+    [lang="jsonl" i], [data-lang="jsonl" i], [data-language="jsonl" i],
+    [lang="ndjson" i], [data-lang="ndjson" i], [data-language="ndjson" i]
+) { --tb-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 width=%2224%22 height=%2224%22%3E%3Cpath d=%22M8 2Q5 2 5 6V9Q5 12 2 12Q5 12 5 15V18Q5 22 8 22M16 2Q19 2 19 6V9Q19 12 22 12Q19 12 19 15V18Q19 22 16 22%22 stroke=%22%23f6c97e%22 stroke-width=%222.2%22 opacity=%221%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Ccircle cx=%2212%22 cy=%229.1%22 r=%221.55%22 fill=%22%23e2f4ef%22 opacity=%221%22/%3E%3Ccircle cx=%2212%22 cy=%2215%22 r=%221.55%22 fill=%22%23e2f4ef%22 opacity=%221%22/%3E%3C/svg%3E"); }
+#write .md-fences:is(
+    [lang="yaml" i], [data-lang="yaml" i], [data-language="yaml" i],
+    [lang="yml" i], [data-lang="yml" i], [data-language="yml" i]
+) { --tb-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 width=%2224%22 height=%2224%22%3E%3Cpath d=%22M4 3v12q0 3 3 3h4M4 7h7%22 stroke=%22%23ffa882%22 stroke-width=%221.9%22 opacity=%221%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M13 7h8m-8 11h8%22 stroke=%22%23e2f4ef%22 stroke-width=%222.5%22 opacity=%221%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Ccircle cx=%224%22 cy=%224%22 r=%222%22 fill=%22%23ffa882%22 opacity=%221%22/%3E%3C/svg%3E"); }
+#write .md-fences:is(
+    [lang="toml" i], [data-lang="toml" i], [data-language="toml" i]
+) { --tb-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 width=%2224%22 height=%2224%22%3E%3Cpath d=%22M6 2H3V22H6M18 2H21V22H18%22 stroke=%22%23ffa882%22 stroke-width=%221.7%22 opacity=%221%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M7.5 8h9M12 8v9%22 stroke=%22%23f6c97e%22 stroke-width=%222.3%22 opacity=%221%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E"); }
+#write .md-fences:is(
+    [lang="ini" i], [data-lang="ini" i], [data-language="ini" i],
+    [lang="conf" i], [data-lang="conf" i], [data-language="conf" i],
+    [lang="config" i], [data-lang="config" i], [data-language="config" i],
+    [lang="properties" i], [data-lang="properties" i], [data-language="properties" i],
+    [lang="dotenv" i], [data-lang="dotenv" i], [data-language="dotenv" i],
+    [lang="env" i], [data-lang="env" i], [data-language="env" i]
+) { --tb-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 width=%2224%22 height=%2224%22%3E%3Cpath d=%22M2 5H22M2 12H22M2 19H22%22 stroke=%22%2395d4f5%22 stroke-width=%221.6%22 opacity=%221%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Ccircle cx=%226%22 cy=%225%22 r=%223%22 fill=%22%2382dfcf%22 opacity=%221%22/%3E%3Ccircle cx=%226%22 cy=%225%22 r=%221.2%22 fill=%22%23103436%22 opacity=%221%22/%3E%3Ccircle cx=%2217%22 cy=%2212%22 r=%223%22 fill=%22%2382dfcf%22 opacity=%221%22/%3E%3Ccircle cx=%2217%22 cy=%2212%22 r=%221.2%22 fill=%22%23103436%22 opacity=%221%22/%3E%3Ccircle cx=%229%22 cy=%2219%22 r=%223%22 fill=%22%2382dfcf%22 opacity=%221%22/%3E%3Ccircle cx=%229%22 cy=%2219%22 r=%221.2%22 fill=%22%23103436%22 opacity=%221%22/%3E%3C/svg%3E"); }
+#write .md-fences:is(
+    [lang="shell" i], [data-lang="shell" i], [data-language="shell" i],
+    [lang="sh" i], [data-lang="sh" i], [data-language="sh" i],
+    [lang="bash" i], [data-lang="bash" i], [data-language="bash" i],
+    [lang="shellscript" i], [data-lang="shellscript" i], [data-language="shellscript" i],
+    [lang="shell-session" i], [data-lang="shell-session" i], [data-language="shell-session" i],
+    [lang="zsh" i], [data-lang="zsh" i], [data-language="zsh" i],
+    [lang="fish" i], [data-lang="fish" i], [data-language="fish" i],
+    [lang="console" i], [data-lang="console" i], [data-language="console" i],
+    [lang="terminal" i], [data-lang="terminal" i], [data-language="terminal" i],
+    [lang="unix" i], [data-lang="unix" i], [data-language="unix" i],
+    [lang="linux" i], [data-lang="linux" i], [data-language="linux" i]
+) { --tb-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 width=%2224%22 height=%2224%22%3E%3Crect x=%221%22 y=%223%22 width=%2222%22 height=%2218%22 rx=%224%22 fill=%22%2382dfcf%22/%3E%3Cpath d=%22M5 8l4 4-4 4m7 0h6%22 stroke=%22%23103436%22 stroke-width=%222.15%22 opacity=%221%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E"); }
+#write .md-fences:is(
+    [lang="powershell" i], [data-lang="powershell" i], [data-language="powershell" i],
+    [lang="ps1" i], [data-lang="ps1" i], [data-language="ps1" i],
+    [lang="pwsh" i], [data-lang="pwsh" i], [data-language="pwsh" i]
+) { --tb-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 width=%2224%22 height=%2224%22%3E%3Cpath d=%22M5 3H24L19 21H0Z%22 stroke=%22none%22 stroke-width=%220%22 opacity=%221%22 fill=%22%2395d4f5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M9 7l4 4-6 4m6 1h4%22 stroke=%22%23103436%22 stroke-width=%222%22 opacity=%221%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E"); }
+#write .md-fences:is(
+    [lang="bat" i], [data-lang="bat" i], [data-language="bat" i],
+    [lang="batch" i], [data-lang="batch" i], [data-language="batch" i],
+    [lang="cmd" i], [data-lang="cmd" i], [data-language="cmd" i],
+    [lang="dos" i], [data-lang="dos" i], [data-language="dos" i]
+) { --tb-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 width=%2224%22 height=%2224%22%3E%3Crect x=%221%22 y=%223%22 width=%2222%22 height=%2218%22 rx=%223%22 fill=%22%23e2f4ef%22/%3E%3Cpath d=%22M5 9l3 3-3 3m6 1h7%22 stroke=%22%23103436%22 stroke-width=%222%22 opacity=%221%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M1 6h22%22 stroke=%22%2395d4f5%22 stroke-width=%222%22 opacity=%221%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E"); }
+#write .md-fences:is(
+    [lang="sql" i], [data-lang="sql" i], [data-language="sql" i],
+    [lang="mysql" i], [data-lang="mysql" i], [data-language="mysql" i],
+    [lang="mariadb" i], [data-lang="mariadb" i], [data-language="mariadb" i],
+    [lang="postgresql" i], [data-lang="postgresql" i], [data-language="postgresql" i],
+    [lang="postgres" i], [data-lang="postgres" i], [data-language="postgres" i],
+    [lang="pgsql" i], [data-lang="pgsql" i], [data-language="pgsql" i],
+    [lang="plsql" i], [data-lang="plsql" i], [data-language="plsql" i],
+    [lang="sqlite" i], [data-lang="sqlite" i], [data-language="sqlite" i],
+    [lang="tsql" i], [data-lang="tsql" i], [data-language="tsql" i],
+    [lang="mssql" i], [data-lang="mssql" i], [data-language="mssql" i]
+) { --tb-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 width=%2224%22 height=%2224%22%3E%3Cpath d=%22M3 6v12c0 5 18 5 18 0V6M3 6a9 3.5 0 1 1 18 0 9 3.5 0 1 1-18 0ZM3 12c0 5 18 5 18 0%22 stroke=%22%2395d4f5%22 stroke-width=%221.8%22 opacity=%221%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E"); }
+#write .md-fences:is(
+    [lang="redis" i], [data-lang="redis" i], [data-language="redis" i]
+) { --tb-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 width=%2224%22 height=%2224%22%3E%3Cpath d=%22M1 18l11-4 11 4-11 4Z%22 stroke=%22none%22 stroke-width=%220%22 opacity=%221%22 fill=%22%23f1a6ad%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M1 13l11-4 11 4-11 4Z%22 stroke=%22none%22 stroke-width=%220%22 opacity=%221%22 fill=%22%23ffa882%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M1 8l11-4 11 4-11 4Z%22 stroke=%22none%22 stroke-width=%220%22 opacity=%221%22 fill=%22%23ff937e%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Ccircle cx=%2210%22 cy=%228%22 r=%221.5%22 fill=%22%23103436%22 opacity=%221%22/%3E%3Cpath d=%22M14 7l3 1%22 stroke=%22%23103436%22 stroke-width=%221.2%22 opacity=%221%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E"); }
+#write .md-fences:is(
+    [lang="mongodb" i], [data-lang="mongodb" i], [data-language="mongodb" i],
+    [lang="mongo" i], [data-lang="mongo" i], [data-language="mongo" i],
+    [lang="bson" i], [data-lang="bson" i], [data-language="bson" i]
+) { --tb-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 width=%2224%22 height=%2224%22%3E%3Cpath d=%22M12 0C4 7 3 15 12 22C21 15 20 7 12 0%22 stroke=%22none%22 stroke-width=%220%22 opacity=%221%22 fill=%22%2382dfcf%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M12 7V23%22 stroke=%22%23103436%22 stroke-width=%221.3%22 opacity=%221%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M12 19v4%22 stroke=%22%23f6c97e%22 stroke-width=%221.3%22 opacity=%221%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E"); }
+#write .md-fences:is(
+    [lang="java" i], [data-lang="java" i], [data-language="java" i]
+) { --tb-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 width=%2224%22 height=%2224%22%3E%3Cpath d=%22M4 11h13v3a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6ZM17 12h2a2.5 2.5 0 0 1-2 5M4 22h14%22 stroke=%22%2395d4f5%22 stroke-width=%221.75%22 opacity=%221%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M9 8C4 4 12 4 10 1M13 8c-3-3 3-4 2-6%22 stroke=%22%23ffa882%22 stroke-width=%221.7%22 opacity=%221%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E"); }
+#write .md-fences:is(
+    [lang="c" i], [data-lang="c" i], [data-language="c" i]
+) { --tb-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 width=%2224%22 height=%2224%22%3E%3Cpath d=%22M12.00 0.20 22.22 6.10 22.22 17.90 12.00 23.80 1.78 17.90 1.78 6.10Z%22 stroke=%22none%22 stroke-width=%220%22 opacity=%221%22 fill=%22%2395d4f5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Ctext x=%2212%22 y=%2217.4%22 font-family=%22Arial, sans-serif%22 font-size=%2215%22 font-weight=%22bold%22 text-anchor=%22middle%22 fill=%22%23103436%22%3EC%3C/text%3E%3C/svg%3E"); }
+#write .md-fences:is(
+    [lang="cpp" i], [data-lang="cpp" i], [data-language="cpp" i],
+    [lang="c++" i], [data-lang="c++" i], [data-language="c++" i],
+    [lang="cxx" i], [data-lang="cxx" i], [data-language="cxx" i],
+    [lang="cc" i], [data-lang="cc" i], [data-language="cc" i],
+    [lang="cplusplus" i], [data-lang="cplusplus" i], [data-language="cplusplus" i]
+) { --tb-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 width=%2224%22 height=%2224%22%3E%3Cpath d=%22M12.00 0.20 22.22 6.10 22.22 17.90 12.00 23.80 1.78 17.90 1.78 6.10Z%22 stroke=%22none%22 stroke-width=%220%22 opacity=%221%22 fill=%22%2395d4f5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Ctext x=%2212%22 y=%2215.348%22 font-family=%22Arial, sans-serif%22 font-size=%229.3%22 font-weight=%22bold%22 text-anchor=%22middle%22 fill=%22%23103436%22%3EC%2B%2B%3C/text%3E%3C/svg%3E"); }
+#write .md-fences:is(
+    [lang="csharp" i], [data-lang="csharp" i], [data-language="csharp" i],
+    [lang="c#" i], [data-lang="c#" i], [data-language="c#" i],
+    [lang="cs" i], [data-lang="cs" i], [data-language="cs" i]
+) { --tb-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 width=%2224%22 height=%2224%22%3E%3Cpath d=%22M12.00 0.20 22.22 6.10 22.22 17.90 12.00 23.80 1.78 17.90 1.78 6.10Z%22 stroke=%22none%22 stroke-width=%220%22 opacity=%221%22 fill=%22%23ceb4f6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Ctext x=%2212%22 y=%2216.176000000000002%22 font-family=%22Arial, sans-serif%22 font-size=%2211.6%22 font-weight=%22bold%22 text-anchor=%22middle%22 fill=%22%23103436%22%3EC%23%3C/text%3E%3C/svg%3E"); }
+#write .md-fences:is(
+    [lang="objective-c" i], [data-lang="objective-c" i], [data-language="objective-c" i],
+    [lang="objectivec" i], [data-lang="objectivec" i], [data-language="objectivec" i],
+    [lang="objc" i], [data-lang="objc" i], [data-language="objc" i]
+) { --tb-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 width=%2224%22 height=%2224%22%3E%3Cpath d=%22M12.00 0.20 22.22 6.10 22.22 17.90 12.00 23.80 1.78 17.90 1.78 6.10Z%22 stroke=%22none%22 stroke-width=%220%22 opacity=%221%22 fill=%22%23e2f4ef%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Ctext x=%2212%22 y=%2215.815999999999999%22 font-family=%22Arial, sans-serif%22 font-size=%2210.6%22 font-weight=%22bold%22 text-anchor=%22middle%22 fill=%22%23103436%22%3EOC%3C/text%3E%3C/svg%3E"); }
+#write .md-fences:is(
+    [lang="rust" i], [data-lang="rust" i], [data-language="rust" i],
+    [lang="rs" i], [data-lang="rs" i], [data-language="rs" i]
+) { --tb-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 width=%2224%22 height=%2224%22%3E%3Cpath d=%22M12.00 0.30 14.51 2.63 17.85 1.87 18.86 5.14 22.13 6.15 21.37 9.49 23.70 12.00 21.37 14.51 22.13 17.85 18.86 18.86 17.85 22.13 14.51 21.37 12.00 23.70 9.49 21.37 6.15 22.13 5.14 18.86 1.87 17.85 2.63 14.51 0.30 12.00 2.63 9.49 1.87 6.15 5.14 5.14 6.15 1.87 9.49 2.63Z%22 stroke=%22none%22 stroke-width=%220%22 opacity=%221%22 fill=%22%23ffa882%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%228%22 fill=%22%23103436%22 opacity=%221%22/%3E%3Ctext x=%2212%22 y=%2216.5%22 font-family=%22Arial, sans-serif%22 font-size=%2212.4%22 font-weight=%22bold%22 text-anchor=%22middle%22 fill=%22%23ffa882%22%3ER%3C/text%3E%3C/svg%3E"); }
+#write .md-fences:is(
+    [lang="ruby" i], [data-lang="ruby" i], [data-language="ruby" i],
+    [lang="rb" i], [data-lang="rb" i], [data-language="rb" i]
+) { --tb-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 width=%2224%22 height=%2224%22%3E%3Cpath d=%22M1 10L6 3H18L23 10L12 22Z%22 stroke=%22none%22 stroke-width=%220%22 opacity=%221%22 fill=%22%23f1a6ad%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M1 10h22M12 3L7 10l5 12 5-12-5-7%22 stroke=%22%23103436%22 stroke-width=%221.15%22 opacity=%221%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E"); }
+#write .md-fences:is(
+    [lang="php" i], [data-lang="php" i], [data-language="php" i]
+) { --tb-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 width=%2224%22 height=%2224%22%3E%3Cpath d=%22M.4 12a11.6 8 0 1 1 23.2 0 11.6 8 0 1 1-23.2 0Z%22 stroke=%22none%22 stroke-width=%220%22 opacity=%221%22 fill=%22%23ceb4f6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Ctext x=%2212%22 y=%2215%22 font-family=%22Arial, sans-serif%22 font-size=%229.4%22 font-weight=%22bold%22 text-anchor=%22middle%22 fill=%22%23103436%22%3Ephp%3C/text%3E%3C/svg%3E"); }
+#write .md-fences:is(
+    [lang="swift" i], [data-lang="swift" i], [data-language="swift" i]
+) { --tb-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 width=%2224%22 height=%2224%22%3E%3Crect x=%222%22 y=%222%22 width=%2220%22 height=%2220%22 rx=%225%22 fill=%22%23ffa882%22/%3E%3Cpath d=%22M5 6l8 6-5-7 9 7q2-2 0-6 5 6 2 10l1 3q-2-2-5-1-5 2-11-4 6 2 9 0Z%22 stroke=%22none%22 stroke-width=%220%22 opacity=%221%22 fill=%22%23103436%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E"); }
+#write .md-fences:is(
+    [lang="kotlin" i], [data-lang="kotlin" i], [data-language="kotlin" i],
+    [lang="kt" i], [data-lang="kt" i], [data-language="kt" i],
+    [lang="kts" i], [data-lang="kts" i], [data-language="kts" i]
+) { --tb-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 width=%2224%22 height=%2224%22%3E%3Cpath d=%22M2 2H22L12 12L22 22H2Z%22 stroke=%22none%22 stroke-width=%220%22 opacity=%221%22 fill=%22%23ceb4f6%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M2 2H12L2 12Z%22 stroke=%22none%22 stroke-width=%220%22 opacity=%221%22 fill=%22%23ffa882%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E"); }
+#write .md-fences:is(
+    [lang="dart" i], [data-lang="dart" i], [data-language="dart" i]
+) { --tb-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 width=%2224%22 height=%2224%22%3E%3Cpath d=%22M3 6L8 1H14L23 10V21H10L2 13Z%22 stroke=%22none%22 stroke-width=%220%22 opacity=%221%22 fill=%22%2395d4f5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M3 6l17 15M8 1v9M10 13h13%22 stroke=%22%23103436%22 stroke-width=%221.3%22 opacity=%221%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E"); }
+#write .md-fences:is(
+    [lang="scala" i], [data-lang="scala" i], [data-language="scala" i]
+) { --tb-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 width=%2224%22 height=%2224%22%3E%3Cpath d=%22M5 5L19 2V6L5 9Z%22 stroke=%22none%22 stroke-width=%220%22 opacity=%221%22 fill=%22%23ffa882%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M5 12L19 9V13L5 16Z%22 stroke=%22none%22 stroke-width=%220%22 opacity=%221%22 fill=%22%23ffa882%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M5 19L19 16V20L5 23Z%22 stroke=%22none%22 stroke-width=%220%22 opacity=%221%22 fill=%22%23ffa882%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E"); }
+#write .md-fences:is(
+    [lang="lua" i], [data-lang="lua" i], [data-language="lua" i]
+) { --tb-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 width=%2224%22 height=%2224%22%3E%3Ccircle cx=%2210%22 cy=%2214%22 r=%229%22 fill=%22%2395d4f5%22 opacity=%221%22/%3E%3Ccircle cx=%2213%22 cy=%2211%22 r=%223%22 fill=%22%23103436%22 opacity=%221%22/%3E%3Ccircle cx=%2220%22 cy=%224%22 r=%223%22 fill=%22%2395d4f5%22 opacity=%221%22/%3E%3C/svg%3E"); }
+#write .md-fences:is(
+    [lang="r" i], [data-lang="r" i], [data-language="r" i],
+    [lang="rscript" i], [data-lang="rscript" i], [data-language="rscript" i]
+) { --tb-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 width=%2224%22 height=%2224%22%3E%3Cpath d=%22M1 11a11 8 0 1 0 22 0 11 8 0 1 0-22 0%22 stroke=%22%23e2f4ef%22 stroke-width=%221.8%22 opacity=%221%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Ctext x=%2214%22 y=%2221%22 font-family=%22Arial, sans-serif%22 font-size=%2216%22 font-weight=%22bold%22 text-anchor=%22middle%22 fill=%22%2395d4f5%22%3ER%3C/text%3E%3C/svg%3E"); }
+#write .md-fences:is(
+    [lang="matlab" i], [data-lang="matlab" i], [data-language="matlab" i],
+    [lang="octave" i], [data-lang="octave" i], [data-language="octave" i]
+) { --tb-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 width=%2224%22 height=%2224%22%3E%3Cpath d=%22M0 14L6 10 11 8 16 1 23 21 14 16 10 22 7 15Z%22 stroke=%22none%22 stroke-width=%220%22 opacity=%221%22 fill=%22%23ffa882%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M0 14L6 10 11 8 7 15Z%22 stroke=%22none%22 stroke-width=%220%22 opacity=%221%22 fill=%22%2395d4f5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M7 15L16 1 10 22Z%22 stroke=%22none%22 stroke-width=%220%22 opacity=%221%22 fill=%22%23f6c97e%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E"); }
+#write .md-fences:is(
+    [lang="html" i], [data-lang="html" i], [data-language="html" i],
+    [lang="html5" i], [data-lang="html5" i], [data-language="html5" i],
+    [lang="htm" i], [data-lang="htm" i], [data-language="htm" i],
+    [lang="htmlmixed" i], [data-lang="htmlmixed" i], [data-language="htmlmixed" i]
+) { --tb-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 width=%2224%22 height=%2224%22%3E%3Cpath d=%22M2 2H22L20 20L12 23L4 20Z%22 stroke=%22none%22 stroke-width=%220%22 opacity=%221%22 fill=%22%23ffa882%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Ctext x=%2212%22 y=%2217.6%22 font-family=%22Arial, sans-serif%22 font-size=%2216%22 font-weight=%22bold%22 text-anchor=%22middle%22 fill=%22%23103436%22%3E5%3C/text%3E%3C/svg%3E"); }
+#write .md-fences:is(
+    [lang="css" i], [data-lang="css" i], [data-language="css" i],
+    [lang="css3" i], [data-lang="css3" i], [data-language="css3" i]
+) { --tb-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 width=%2224%22 height=%2224%22%3E%3Cpath d=%22M2 2H22L20 20L12 23L4 20Z%22 stroke=%22none%22 stroke-width=%220%22 opacity=%221%22 fill=%22%2395d4f5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Ctext x=%2212%22 y=%2217.6%22 font-family=%22Arial, sans-serif%22 font-size=%2216%22 font-weight=%22bold%22 text-anchor=%22middle%22 fill=%22%23103436%22%3E3%3C/text%3E%3C/svg%3E"); }
+#write .md-fences:is(
+    [lang="scss" i], [data-lang="scss" i], [data-language="scss" i],
+    [lang="sass" i], [data-lang="sass" i], [data-language="sass" i],
+    [lang="less" i], [data-lang="less" i], [data-language="less" i],
+    [lang="stylus" i], [data-lang="stylus" i], [data-language="stylus" i]
+) { --tb-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 width=%2224%22 height=%2224%22%3E%3Cpath d=%22M2 2H22L20 20L12 23L4 20Z%22 stroke=%22none%22 stroke-width=%220%22 opacity=%221%22 fill=%22%23f1a6ad%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Ctext x=%2212%22 y=%2217.6%22 font-family=%22Arial, sans-serif%22 font-size=%2216%22 font-weight=%22bold%22 text-anchor=%22middle%22 fill=%22%23103436%22%3ES%3C/text%3E%3C/svg%3E"); }
+#write .md-fences:is(
+    [lang="xml" i], [data-lang="xml" i], [data-language="xml" i],
+    [lang="svg" i], [data-lang="svg" i], [data-language="svg" i],
+    [lang="xhtml" i], [data-lang="xhtml" i], [data-language="xhtml" i],
+    [lang="xml-dtd" i], [data-lang="xml-dtd" i], [data-language="xml-dtd" i]
+) { --tb-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 width=%2224%22 height=%2224%22%3E%3Cpath d=%22M7 5l-6 7 6 7M17 5l6 7-6 7%22 stroke=%22%23ffa882%22 stroke-width=%222%22 opacity=%221%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M14 3l-4 18%22 stroke=%22%23f6c97e%22 stroke-width=%222%22 opacity=%221%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E"); }
+#write .md-fences:is(
+    [lang="markdown" i], [data-lang="markdown" i], [data-language="markdown" i],
+    [lang="md" i], [data-lang="md" i], [data-language="md" i],
+    [lang="gfm" i], [data-lang="gfm" i], [data-language="gfm" i],
+    [lang="markdown-it" i], [data-lang="markdown-it" i], [data-language="markdown-it" i]
+) { --tb-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 width=%2224%22 height=%2224%22%3E%3Crect x=%220%22 y=%224%22 width=%2224%22 height=%2216%22 rx=%223%22 fill=%22%2395d4f5%22/%3E%3Cpath d=%22M4 16V8l4 5 4-5v8M18 8v8m-3-3 3 3 3-3%22 stroke=%22%23103436%22 stroke-width=%221.75%22 opacity=%221%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E"); }
+#write .md-fences:is(
+    [lang="docker" i], [data-lang="docker" i], [data-language="docker" i],
+    [lang="dockerfile" i], [data-lang="dockerfile" i], [data-language="dockerfile" i],
+    [lang="docker-compose" i], [data-lang="docker-compose" i], [data-language="docker-compose" i]
+) { --tb-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 width=%2224%22 height=%2224%22%3E%3Crect x=%221%22 y=%2210%22 width=%223.5%22 height=%223.5%22 rx=%220.45%22 fill=%22%2395d4f5%22/%3E%3Crect x=%225%22 y=%2210%22 width=%223.5%22 height=%223.5%22 rx=%220.45%22 fill=%22%2395d4f5%22/%3E%3Crect x=%229%22 y=%2210%22 width=%223.5%22 height=%223.5%22 rx=%220.45%22 fill=%22%2395d4f5%22/%3E%3Crect x=%2213%22 y=%2210%22 width=%223.5%22 height=%223.5%22 rx=%220.45%22 fill=%22%2395d4f5%22/%3E%3Crect x=%225%22 y=%226%22 width=%223.5%22 height=%223.5%22 rx=%220.45%22 fill=%22%2395d4f5%22/%3E%3Crect x=%229%22 y=%226%22 width=%223.5%22 height=%223.5%22 rx=%220.45%22 fill=%22%2395d4f5%22/%3E%3Crect x=%229%22 y=%222%22 width=%223.5%22 height=%223.5%22 rx=%220.45%22 fill=%22%2395d4f5%22/%3E%3Cpath d=%22M0 15h16q4 0 3-4l2 1 3-1-3 4C17 23 5 25 0 15Z%22 stroke=%22none%22 stroke-width=%220%22 opacity=%221%22 fill=%22%2395d4f5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Ccircle cx=%225%22 cy=%2217.5%22 r=%220.95%22 fill=%22%23103436%22 opacity=%221%22/%3E%3C/svg%3E"); }
+#write .md-fences:is(
+    [lang="kubernetes" i], [data-lang="kubernetes" i], [data-language="kubernetes" i],
+    [lang="k8s" i], [data-lang="k8s" i], [data-language="k8s" i]
+) { --tb-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 width=%2224%22 height=%2224%22%3E%3Cpath d=%22M12.00 0.20 21.23 4.64 23.50 14.63 17.12 22.63 6.88 22.63 0.50 14.63 2.77 4.64Z%22 stroke=%22none%22 stroke-width=%220%22 opacity=%221%22 fill=%22%2395d4f5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%226.8%22 fill=%22%23103436%22 opacity=%221%22/%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%225.1%22 fill=%22%2395d4f5%22 opacity=%221%22/%3E%3Cg transform=%22rotate(0.0 12 12)%22%3E%3Cpath d=%22M12 3v8%22 stroke=%22%23103436%22 stroke-width=%221.4%22 opacity=%221%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/g%3E%3Cg transform=%22rotate(51.42857142857143 12 12)%22%3E%3Cpath d=%22M12 3v8%22 stroke=%22%23103436%22 stroke-width=%221.4%22 opacity=%221%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/g%3E%3Cg transform=%22rotate(102.85714285714286 12 12)%22%3E%3Cpath d=%22M12 3v8%22 stroke=%22%23103436%22 stroke-width=%221.4%22 opacity=%221%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/g%3E%3Cg transform=%22rotate(154.28571428571428 12 12)%22%3E%3Cpath d=%22M12 3v8%22 stroke=%22%23103436%22 stroke-width=%221.4%22 opacity=%221%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/g%3E%3Cg transform=%22rotate(205.71428571428572 12 12)%22%3E%3Cpath d=%22M12 3v8%22 stroke=%22%23103436%22 stroke-width=%221.4%22 opacity=%221%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/g%3E%3Cg transform=%22rotate(257.14285714285717 12 12)%22%3E%3Cpath d=%22M12 3v8%22 stroke=%22%23103436%22 stroke-width=%221.4%22 opacity=%221%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/g%3E%3Cg transform=%22rotate(308.57142857142856 12 12)%22%3E%3Cpath d=%22M12 3v8%22 stroke=%22%23103436%22 stroke-width=%221.4%22 opacity=%221%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/g%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%222.3%22 fill=%22%23103436%22 opacity=%221%22/%3E%3C/svg%3E"); }
+#write .md-fences:is(
+    [lang="git" i], [data-lang="git" i], [data-language="git" i],
+    [lang="gitconfig" i], [data-lang="gitconfig" i], [data-language="gitconfig" i]
+) { --tb-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 width=%2224%22 height=%2224%22%3E%3Cpath d=%22M12.00 0.00 24.00 12.00 12.00 24.00 0.00 12.00Z%22 stroke=%22none%22 stroke-width=%220%22 opacity=%221%22 fill=%22%23ffa882%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M8 4l9 9M12 8v9%22 stroke=%22%23103436%22 stroke-width=%221.55%22 opacity=%221%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Ccircle cx=%2212%22 cy=%228%22 r=%221.85%22 fill=%22%23103436%22 opacity=%221%22/%3E%3Ccircle cx=%2212%22 cy=%2217%22 r=%221.85%22 fill=%22%23103436%22 opacity=%221%22/%3E%3Ccircle cx=%2217%22 cy=%2213%22 r=%221.85%22 fill=%22%23103436%22 opacity=%221%22/%3E%3C/svg%3E"); }
+#write .md-fences:is(
+    [lang="diff" i], [data-lang="diff" i], [data-language="diff" i],
+    [lang="patch" i], [data-lang="patch" i], [data-language="patch" i],
+    [lang="git-diff" i], [data-lang="git-diff" i], [data-language="git-diff" i]
+) { --tb-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 width=%2224%22 height=%2224%22%3E%3Cpath d=%22M3 6h11M8.5 1v10%22 stroke=%22%2382dfcf%22 stroke-width=%222.6%22 opacity=%221%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M10 18h11%22 stroke=%22%23ffa882%22 stroke-width=%222.6%22 opacity=%221%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E"); }
+#write .md-fences:is(
+    [lang="http" i], [data-lang="http" i], [data-language="http" i],
+    [lang="https" i], [data-lang="https" i], [data-language="https" i],
+    [lang="rest" i], [data-lang="rest" i], [data-language="rest" i]
+) { --tb-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 width=%2224%22 height=%2224%22%3E%3Cpath d=%22M2 8H21L16 3M22 16H3l5 5%22 stroke=%22%2382dfcf%22 stroke-width=%222.2%22 opacity=%221%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Ccircle cx=%223%22 cy=%228%22 r=%222%22 fill=%22%23f6c97e%22 opacity=%221%22/%3E%3Ccircle cx=%2221%22 cy=%2216%22 r=%222%22 fill=%22%23f6c97e%22 opacity=%221%22/%3E%3C/svg%3E"); }
+#write .md-fences:is(
+    [lang="graphql" i], [data-lang="graphql" i], [data-language="graphql" i],
+    [lang="gql" i], [data-lang="gql" i], [data-language="gql" i]
+) { --tb-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 width=%2224%22 height=%2224%22%3E%3Cpath d=%22M12.00 2.00 20.66 7.00 20.66 17.00 12.00 22.00 3.34 17.00 3.34 7.00Z%22 stroke=%22none%22 stroke-width=%220%22 opacity=%221%22 fill=%22%23f1a6ad%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M12.00 3.80 19.10 7.90 19.10 16.10 12.00 20.20 4.90 16.10 4.90 7.90Z%22 stroke=%22none%22 stroke-width=%220%22 opacity=%221%22 fill=%22%23103436%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M12 2L3.35 17H20.65Z%22 stroke=%22%23f1a6ad%22 stroke-width=%221.5%22 opacity=%221%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Ccircle cx=%2212.0%22 cy=%222.0%22 r=%222%22 fill=%22%23f1a6ad%22 opacity=%221%22/%3E%3Ccircle cx=%2220.660254037844386%22 cy=%226.999999999999999%22 r=%222%22 fill=%22%23f1a6ad%22 opacity=%221%22/%3E%3Ccircle cx=%2220.66025403784439%22 cy=%2217.0%22 r=%222%22 fill=%22%23f1a6ad%22 opacity=%221%22/%3E%3Ccircle cx=%2212.000000000000002%22 cy=%2222.0%22 r=%222%22 fill=%22%23f1a6ad%22 opacity=%221%22/%3E%3Ccircle cx=%223.3397459621556163%22 cy=%2217.000000000000004%22 r=%222%22 fill=%22%23f1a6ad%22 opacity=%221%22/%3E%3Ccircle cx=%223.3397459621556145%22 cy=%226.999999999999999%22 r=%222%22 fill=%22%23f1a6ad%22 opacity=%221%22/%3E%3C/svg%3E"); }
+#write .md-fences:is(
+    [lang="proto" i], [data-lang="proto" i], [data-language="proto" i],
+    [lang="protobuf" i], [data-lang="protobuf" i], [data-language="protobuf" i],
+    [lang="proto3" i], [data-lang="proto3" i], [data-language="proto3" i]
+) { --tb-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 width=%2224%22 height=%2224%22%3E%3Cpath d=%22M6 5l12 7-12 7Z%22 stroke=%22%2382dfcf%22 stroke-width=%221.8%22 opacity=%221%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Ccircle cx=%226%22 cy=%225%22 r=%223.4%22 fill=%22%23f6c97e%22 opacity=%221%22/%3E%3Ccircle cx=%226%22 cy=%2219%22 r=%223.4%22 fill=%22%23f6c97e%22 opacity=%221%22/%3E%3Ccircle cx=%2218%22 cy=%2212%22 r=%223.4%22 fill=%22%2382dfcf%22 opacity=%221%22/%3E%3C/svg%3E"); }
+#write .md-fences:is(
+    [lang="nginx" i], [data-lang="nginx" i], [data-language="nginx" i]
+) { --tb-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 width=%2224%22 height=%2224%22%3E%3Cpath d=%22M12.00 0.20 22.22 6.10 22.22 17.90 12.00 23.80 1.78 17.90 1.78 6.10Z%22 stroke=%22none%22 stroke-width=%220%22 opacity=%221%22 fill=%22%2382dfcf%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Ctext x=%2212%22 y=%2217.4%22 font-family=%22Arial, sans-serif%22 font-size=%2215%22 font-weight=%22bold%22 text-anchor=%22middle%22 fill=%22%23103436%22%3EN%3C/text%3E%3C/svg%3E"); }
+#write .md-fences:is(
+    [lang="make" i], [data-lang="make" i], [data-language="make" i],
+    [lang="makefile" i], [data-lang="makefile" i], [data-language="makefile" i],
+    [lang="cmake" i], [data-lang="cmake" i], [data-language="cmake" i]
+) { --tb-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 width=%2224%22 height=%2224%22%3E%3Cpath d=%22M12.00 0.00 22.39 18.00 1.61 18.00Z%22 stroke=%22none%22 stroke-width=%220%22 opacity=%221%22 fill=%22%2395d4f5%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M12 0v13L2 18Z%22 stroke=%22none%22 stroke-width=%220%22 opacity=%221%22 fill=%22%2382dfcf%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Cpath d=%22M12 13L22 18H2Z%22 stroke=%22none%22 stroke-width=%220%22 opacity=%221%22 fill=%22%23ffa882%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E"); }
+#write .md-fences:is(
+    [lang="text" i], [data-lang="text" i], [data-language="text" i],
+    [lang="txt" i], [data-lang="txt" i], [data-language="txt" i],
+    [lang="plaintext" i], [data-lang="plaintext" i], [data-language="plaintext" i],
+    [lang="plain" i], [data-lang="plain" i], [data-language="plain" i],
+    [lang="log" i], [data-lang="log" i], [data-language="log" i]
+) { --tb-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 width=%2224%22 height=%2224%22%3E%3Crect x=%224%22 y=%221%22 width=%2216%22 height=%2222%22 rx=%222%22 fill=%22%23b2ceca%22/%3E%3Cpath d=%22M8 7h8M8 11h8M8 15h5%22 stroke=%22%23103436%22 stroke-width=%221.5%22 opacity=%221%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E"); }
+#write .md-fences:is(
+    [lang="latex" i], [data-lang="latex" i], [data-language="latex" i],
+    [lang="tex" i], [data-lang="tex" i], [data-language="tex" i],
+    [lang="stex" i], [data-lang="stex" i], [data-language="stex" i]
+) { --tb-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 width=%2224%22 height=%2224%22%3E%3Ctext x=%2212%22 y=%2220%22 font-family=%22Arial, sans-serif%22 font-size=%2222%22 font-weight=%22bold%22 text-anchor=%22middle%22 fill=%22%2395d4f5%22%3E%CE%A3%3C/text%3E%3C/svg%3E"); }
+#write .md-fences:is(
+    [lang="csv" i], [data-lang="csv" i], [data-language="csv" i],
+    [lang="tsv" i], [data-lang="tsv" i], [data-language="tsv" i]
+) { --tb-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 width=%2224%22 height=%2224%22%3E%3Crect x=%221%22 y=%223%22 width=%2222%22 height=%2218%22 rx=%222%22 fill=%22%2382dfcf%22/%3E%3Cpath d=%22M1 9h22M1 15h22M8 9v12m8-12v12%22 stroke=%22%23103436%22 stroke-width=%221.4%22 opacity=%221%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3C/svg%3E"); }
+#write .md-fences:is(
+    [lang="regex" i], [data-lang="regex" i], [data-language="regex" i],
+    [lang="regexp" i], [data-lang="regexp" i], [data-language="regexp" i]
+) { --tb-icon: url("data:image/svg+xml,%3Csvg xmlns=%22http%3A//www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 width=%2224%22 height=%2224%22%3E%3Cpath d=%22M15 3V16M9 6l12 7M9 13l12-7%22 stroke=%22%23f6c97e%22 stroke-width=%221.9%22 opacity=%221%22 fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22/%3E%3Ccircle cx=%225%22 cy=%2218%22 r=%222.7%22 fill=%22%23ffa882%22 opacity=%221%22/%3E%3C/svg%3E"); }
+#write .md-fences {
+    font-size: .91rem;
+    line-height: 1.71;
+    margin-block: 1.3rem;
+    tab-size: 4;
+    overflow-wrap: normal;
+}
+#write .md-fences:not(.md-fences-advanced,[mermaid-type],[lang="mermaid"],[lang="flow"],[lang="sequence"],[lang="plantuml"]) {
+    position: relative;
+    background: var(--tb-code);
+    color: #e0eeeb;
+    border: 1px solid var(--tb-code-border);
+    padding: 2.7rem 1.18rem 1rem !important;
+    border-radius: .5rem;
+    caret-color: #ffc799;
+}
+#write .md-fences:not(.md-fences-advanced,[mermaid-type],[lang="mermaid"],[lang="flow"],[lang="sequence"],[lang="plantuml"])::before {
+    content: "";
+    position: absolute;
+    top: .59rem;
+    left: 1.18rem;
+    width: 1.55rem;
+    height: 1.55rem;
+    pointer-events: none;
+    background: var(--tb-icon) left center/contain no-repeat;
+}
+#write .md-fences[lang]:not(.md-fences-advanced,.md-focus,[mermaid-type],[lang="mermaid"],[lang="flow"],[lang="sequence"],[lang="plantuml"])::after {
+    content: attr(lang);
+    font: 500 .79rem/1.25 var(--monospace);
+    letter-spacing: .1em;
+    color: #a3c9c3;
+    position: absolute;
+    top: .9rem;
+    right: 1.2rem;
+    text-transform: uppercase;
+    max-width: 52%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    pointer-events: none;
+}
+/* 语言选择器沿用 Typora 自带的输入框，定位在图标旁。保留原生显隐、键盘和补全行为。 */
+@media screen {
+    #write .md-fences + .md-fences { margin-top: max(34px, 2.35rem); }
+    #write .md-fences:not(.md-fences-advanced,[mermaid-type],[lang="mermaid"],[lang="flow"],[lang="sequence"],[lang="plantuml"]) > .code-tooltip {
+        position: absolute !important;
+        top: .48rem !important;
+        bottom: auto !important;
+        right: .9rem !important;
+        left: auto !important;
+        transform: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-sizing: border-box;
+        width: min(11.5rem, 58%) !important;
+        min-width: 0 !important;
+        max-width: calc(100% - 4.1rem);
+        height: 1.72rem !important;
+        line-height: 1.72rem;
+        border: none;
+        background: var(--tb-code) !important;
+        color: #b4d6cf;
+        border-radius: .3rem;
+        text-align: right;
+        box-shadow: none;
+        white-space: nowrap;
+        overflow: visible;
+        z-index: 4;
+    }
+    #write .md-fences:not(.md-fences-advanced,[mermaid-type],[lang="mermaid"],[lang="flow"],[lang="sequence"],[lang="plantuml"]) > .code-tooltip :is(input.mode,input[type="text"],.ty-input) {
+        box-sizing: border-box;
+        display: inline-block;
+        font: 500 .82rem/1.4 var(--monospace) !important;
+        text-align: right;
+        color: inherit !important;
+        background-color: var(--tb-code) !important;
+        border: 1px solid var(--tb-code-border);
+        border-radius: .32rem;
+        margin: 0 !important;
+        padding: .08rem .45rem !important;
+        min-width: 0 !important;
+        width: 100% !important;
+        max-width: 100%;
+        height: 1.72rem !important;
+        vertical-align: top;
+        box-shadow: none;
+    }
+    #write .md-fences > .code-tooltip input:focus { outline: 1px solid #86b8ae; outline-offset: -1px; }
+    #write .md-fences:is(.md-focus,:focus-within)::after { content: none !important; }
+}
+@media print {
+    #write .md-fences > .code-tooltip { display: none !important; }
+}
+
+#write .md-fences .CodeMirror { background: transparent; color: inherit; line-height: inherit; }
+#write .md-fences .CodeMirror pre { font-size: inherit; }
+#write .md-fences .CodeMirror-gutters { background-color: var(--tb-code); border-right: 1px solid #3e5b5d; }
+#write .md-fences .CodeMirror-linenumber { color: #97b9b5; padding-inline-end: .8em; }
+#write .md-fences .CodeMirror-cursor { border-left: 2px solid #ffbf8c; }
+#write .md-fences .CodeMirror-selected, #write .md-fences .CodeMirror-selectedtext { background-color: #365b63 !important; }
+#write .md-fences ::selection { background-color: #365b63; }
+#write .md-fences :is(.cm-keyword,.cm-tag,.cm-atom) { color: #ffb17f; }
+#write .md-fences :is(.cm-def,.cm-builtin,.cm-link,.cm-header) { color: #a7d8ff; }
+#write .md-fences :is(.cm-variable,.cm-variable-2,.cm-bracket,.cm-operator,.cm-punctuation) { color: #e0eeeb; }
+#write .md-fences :is(.cm-type,.cm-attribute,.cm-property,.cm-variable-3,.cm-qualifier) { color: #f1d99c; }
+#write .md-fences :is(.cm-string,.cm-string-2,.cm-quote) { color: #96e1be; }
+#write .md-fences :is(.cm-number,.cm-meta,.cm-special) { color: #dab8f1; }
+#write .md-fences .cm-comment { color: #a0bdbb; }
+#write .md-fences .cm-error { color: #ffaca8; text-decoration: underline wavy; }
+#write .md-fences .CodeMirror-matchingbracket { color: #ffce91 !important; background: #315c5f; }
+#write .md-fences:is(.md-fences-advanced,[mermaid-type],[lang="mermaid"],[lang="flow"],[lang="sequence"],[lang="plantuml"]) {
+    background: var(--tb-panel);
+    color: var(--tb-ink);
+    padding: .75rem !important;
+    border: 1px solid var(--tb-line);
+}
+#write .md-fences:is(.md-fences-advanced,[mermaid-type],[lang="mermaid"],[lang="flow"],[lang="sequence"],[lang="plantuml"]) .CodeMirror {
+    background: var(--tb-code);
+    color: #e0eeeb;
+}
+#write .md-diagram-panel-preview { overflow-x: auto; }
+#write .md-diagram-panel-preview svg { max-width: 100%; }
+#typora-source .CodeMirror { color: var(--tb-ink); background-color: var(--tb-page); font-size: .96rem; line-height: 1.7; }
+#typora-source .CodeMirror-lines { max-width: var(--tb-width); margin-inline: auto; }
+#typora-source .CodeMirror-cursor { border-left: 2px solid var(--tb-rust); }
+#typora-source :is(.cm-header,.cm-link) { color: var(--tb-water); }
+#typora-source :is(.cm-comment,.cm-formatting) { color: var(--tb-quiet); }
+#typora-source .CodeMirror-selected { background: var(--tb-selection) !important; }
+
+/* 09   辅助窗口 */
+#md-searchpanel, .code-tooltip-content {
+    background-color: var(--tb-page);
+    color: var(--tb-ink);
+    border: 1px solid var(--tb-line);
+}
+.code-tooltip-content { border-radius: .45rem; }
+#md-searchpanel input { color: var(--tb-ink); background-color: var(--tb-panel); }
+/* 快速打开 · 原生列表保留 Typora 的选中、滚动和回车打开行为。 */
+@media screen {
+    #typora-quick-open {
+        --qo-font: var(--tb-mixed);
+        --qo-find: url("data:image/svg+xml,%3Csvg aria-hidden=%22true%22 xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22currentColor%22 stroke-width=%221.75%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22%3E%3Ccircle cx=%2210.6%22 cy=%2210.6%22 r=%226.9%22/%3E%3Cpath d=%22M15.8 15.8 21 21%22/%3E%3C/svg%3E");
+        --qo-file: url("data:image/svg+xml,%3Csvg aria-hidden=%22true%22 xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22currentColor%22 stroke-width=%221.75%22 stroke-linejoin=%22round%22 stroke-linecap=%22round%22%3E%3Cpath d=%22M6 2.5h8l5 5V20a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20V4a1.5 1.5 0 0 1 1-1.5ZM14 3v5h5M8.5 12H15m-6.5 4H13%22/%3E%3C/svg%3E");
+        --qo-radius: 1rem;
+        box-sizing: border-box;
+        width: min(36.5rem, calc(100vw - 1.6rem)) !important;
+        min-width: 0;
+        max-width: calc(100vw - 1.6rem) !important;
+        padding: .72rem .54rem .5rem !important;
+        background: var(--qo-panel) !important;
+        color: var(--qo-text);
+        border: 1px solid var(--qo-edge);
+        border-radius: var(--qo-radius) !important;
+        box-shadow: 0 16px 44px var(--qo-shadow), 0 2px 7px rgba(4,16,25,.12);
+        font-family: var(--qo-font);
+        font-size: 1rem;
+        text-align: start;
+    }
+    #typora-quick-open > .modal-content {
+        color: inherit;
+        background: transparent;
+        border: 0;
+        box-shadow: none;
+    }
+    #typora-quick-open #typora-quick-open-input {
+        box-sizing: border-box;
+        position: relative;
+        margin: 0 .2rem .38rem !important;
+        padding: 0 !important;
+        height: auto;
+        color: var(--qo-secondary);
+        background: var(--qo-search) !important;
+        border: 1px solid var(--qo-edge) !important;
+        border-radius: calc(var(--qo-radius) * .61);
+        box-shadow: none;
+    }
+    #typora-quick-open #typora-quick-open-input:focus-within {
+        color: var(--qo-focus);
+        border-color: var(--qo-focus) !important;
+        box-shadow: 0 0 0 2px var(--qo-hover);
+    }
+    #typora-quick-open #typora-quick-open-input::before,
+    #typora-quick-open .typora-quick-open-item::before {
+        position: absolute;
+        content: "";
+        display: block;
+        pointer-events: none;
+        width: 1.22rem;
+        height: 1.22rem;
+        top: 50%;
+        left: .86rem;
+        margin: 0;
+        transform: translateY(-50%);
+        background-color: currentColor;
+        -webkit-mask: var(--qo-find) center/contain no-repeat;
+        mask: var(--qo-find) center/contain no-repeat;
+    }
+    #typora-quick-open #typora-quick-open-input input {
+        display: block;
+        box-sizing: border-box;
+        width: 100%;
+        min-width: 0;
+        height: 2.72rem !important;
+        min-height: 38px;
+        max-height: none !important;
+        margin: 0 !important;
+        padding: 0 .95rem 0 2.72rem !important;
+        border: 0 !important;
+        border-radius: inherit;
+        outline: none;
+        font: 500 clamp(16px, 1.07rem, 20px)/1.4 var(--qo-font) !important;
+        color: var(--qo-text) !important;
+        caret-color: var(--qo-focus);
+        background: transparent !important;
+        box-shadow: none !important;
+        text-align: start;
+    }
+    #typora-quick-open #typora-quick-open-input input::placeholder { color: var(--qo-secondary); opacity: 1; }
+    #typora-quick-open #typora-quick-open-input input::selection { color: var(--qo-text); background: var(--qo-selection); }
+
+    #typora-quick-open :is(.typora-quick-open-list, #typora-quick-open-list) {
+        max-height: min(29rem, 58vh);
+        box-sizing: border-box;
+        background: transparent;
+        border: 0;
+        margin: 0;
+        overflow-x: hidden;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scroll-padding-block: .35rem;
+    }
+    #typora-quick-open .typora-quick-open-list-inner { background: transparent; }
+    #typora-quick-open .ty-quick-open-category-title {
+        box-sizing: border-box;
+        height: auto;
+        margin: 0 !important;
+        padding: .55rem .95rem .32rem !important;
+        color: var(--qo-secondary) !important;
+        background: var(--qo-panel);
+        font: 600 clamp(13px,.86rem,16px)/1.44 var(--qo-font);
+        letter-spacing: .035em;
+        opacity: 1;
+        border: 0;
+    }
+    #typora-quick-open .ty-quick-open-category.ty-has-prev .ty-quick-open-category-title {
+        margin-top: .38rem !important;
+        border-top: 1px solid var(--qo-edge);
+    }
+    #typora-quick-open .typora-quick-open-item {
+        --qo-icon-ink: var(--qo-secondary);
+        --qo-path-ink: var(--qo-secondary);
+        box-sizing: border-box;
+        position: relative;
+        margin: 0 !important;
+        padding: .5rem .8rem .5rem 2.95rem !important;
+        width: 100%;
+        min-width: 0;
+        min-height: 3.4rem;
+        height: auto !important;
+        max-height: none;
+        border: 0 !important;
+        border-radius: calc(var(--qo-radius) * .56);
+        box-shadow: none;
+        background: transparent !important;
+        color: var(--qo-text) !important;
+        font: 500 clamp(15px,1rem,18px)/1.38 var(--qo-font) !important;
+        text-shadow: none;
+        text-align: start;
+    }
+    #typora-quick-open .typora-quick-open-item::before {
+        color: var(--qo-icon-ink);
+        left: 1rem;
+        width: 1.24rem;
+        height: 1.24rem;
+        -webkit-mask-image: var(--qo-file);
+        mask-image: var(--qo-file);
+    }
+    #typora-quick-open .typora-quick-open-item:hover {
+        --qo-icon-ink: var(--qo-focus);
+        background: var(--qo-hover) !important;
+    }
+    #typora-quick-open .typora-quick-open-item:is(.active,.selected,.typora-quick-open-item-active,[aria-selected="true"]) {
+        --qo-icon-ink: var(--qo-focus);
+        --qo-path-ink: var(--qo-active-path);
+        color: var(--qo-active-title) !important;
+        background: var(--qo-active) !important;
+        box-shadow: inset 3px 0 0 var(--qo-focus);
+    }
+    #typora-quick-open .typora-quick-open-item .typora-quick-open-item-title {
+        display: -webkit-box;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 2;
+        color: inherit !important;
+        font: inherit !important;
+        -webkit-text-stroke-width: .009em;
+        max-width: 100%;
+        height: auto;
+        line-height: 1.38;
+        white-space: normal;
+        overflow-wrap: anywhere;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        margin: 0;
+        padding: 0;
+    }
+    #typora-quick-open .typora-quick-open-item .typora-quick-open-item-path {
+        display: block;
+        max-width: 100%;
+        margin: .13rem 0 0 !important;
+        padding: 0;
+        height: auto;
+        color: var(--qo-path-ink) !important;
+        font: 400 clamp(12px,.82rem,15px)/1.34 var(--qo-font) !important;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        opacity: 1 !important;
+    }
+    #typora-quick-open .typora-quick-open-item :is(b,strong,mark,.highlight,.ty-search-highlight,.search-highlight) {
+        color: var(--qo-match) !important;
+        background: var(--qo-match-bg) !important;
+        border-radius: .18em;
+        font-weight: 700 !important;
+        font-size: inherit !important;
+        padding: 0;
+        text-decoration: none;
+        -webkit-text-stroke-width: 0;
+    }
+    #typora-quick-open :is(.typora-quick-open-info-item,.typora-quick-open-info) {
+        color: var(--qo-secondary);
+        font: 500 .94rem/1.65 var(--qo-font);
+        background: transparent;
+    }
+    #typora-quick-open .typora-quick-open-info-item { padding: .98rem .7rem; text-align: center; }
+    #typora-quick-open, #typora-quick-open :is(.typora-quick-open-list, #typora-quick-open-list, .typora-quick-open-list-inner) {
+        scrollbar-width: thin;
+        scrollbar-color: var(--qo-scroll) transparent;
+    }
+    #typora-quick-open ::-webkit-scrollbar { width: 8px; height: 8px; }
+    #typora-quick-open ::-webkit-scrollbar-track { background: transparent; }
+    #typora-quick-open ::-webkit-scrollbar-thumb {
+        border: 2px solid transparent;
+        background: var(--qo-scroll);
+        background-clip: padding-box;
+        border-radius: 1rem;
+    }
+    #typora-quick-open ::-webkit-scrollbar-thumb:hover { background-color: var(--qo-secondary); }
+    /* 旧版若按固定行高定位分组，保留每行的原始占位。 */
+    #typora-quick-open .quick-open-group-block[style*="absolute"] .typora-quick-open-item {
+        min-height: 0;
+        height: 40px !important;
+        padding-block: 2px !important;
+        font-size: 15px !important;
+        line-height: 20px !important;
+    }
+    #typora-quick-open .quick-open-group-block[style*="absolute"] .typora-quick-open-item-title { -webkit-line-clamp: 1; }
+    #typora-quick-open .quick-open-group-block[style*="absolute"] .typora-quick-open-item-path {
+        margin-top: 0 !important; font-size: 12px !important; line-height: 16px !important;
+    }
+}
+@media screen and (max-width: 500px) {
+    #typora-quick-open { padding: .55rem .42rem .4rem !important; }
+    #typora-quick-open .typora-quick-open-item { padding-inline: 2.45rem .53rem !important; }
+    #typora-quick-open .typora-quick-open-item::before { left: .66rem; width: 1.14rem; }
+}
+@media (forced-colors: active) {
+    #typora-quick-open .typora-quick-open-item:is(.active,.selected,[aria-selected="true"]) { outline: 2px solid Highlight; outline-offset: -2px; }
+    #typora-quick-open #typora-quick-open-input input:focus { outline: 1px solid Highlight; }
+}
+
+.on-focus-mode #write > h1:not(.md-focus):not(.md-focus-container) { background-image: none; }
+.on-focus-mode #write :is(blockquote, strong, a, code, em):not(.md-focus):not(.md-focus-container):not(.md-focus *) {
+    color: var(--blur-text-color);
+}
+
+/* 10   纸张输出。保留章节编号，去除装饰和深色代码底。 */
+@media print {
+    :root {
+        color-scheme: light;
+        --tb-page: #ffffff;
+        --tb-ink: #212c2a;
+        --tb-title: #102f30;
+        --tb-panel: #f7f8f6;
+        --tb-surf: #edf3ef;
+        --tb-code: #f5f7f6;
+        --tb-code-border: #cbd4ce;
+        --tb-note: #faf6ec;
+        --tb-sapphire: #284966;
+        --tb-rust: #923921;
+    }
+    #write { padding: 0; max-width: none; font-size: 11.5pt; line-height: 1.72; }
+    #write > h1:first-of-type { background: none; min-height: 0; padding: 0 0 .4em; }
+    #write .md-fences::before, #write .md-fences::after { display: none; }
+    #write .md-fences:not(.md-fences-advanced,[mermaid-type],[lang="mermaid"],[lang="flow"],[lang="sequence"],[lang="plantuml"]) {
+        color: var(--tb-ink);
+        background: var(--tb-code);
+        padding: .8em 1em !important;
+    }
+    #write .md-fences .CodeMirror, #write .md-fences .CodeMirror [class*="cm-"],
+    #write .md-fences > code, #write .md-fences > code span { color: var(--tb-ink) !important; }
+    #write .md-fences .CodeMirror .cm-comment { color: var(--tb-quiet) !important; }
+    #write pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+    #write :is(p,li) { orphans: 2; widows: 2; }
+    #write :is(tr, img, blockquote, .md-alert, .md-fences) { break-inside: avoid; }
+    #write thead { display: table-header-group; }
+    #write li.md-task-list-item input[type="checkbox"]:checked { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    #write hr { background: none; border-top: 1px solid var(--tb-line); height: 0; }
+}
