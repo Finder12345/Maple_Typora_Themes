@@ -30,6 +30,6 @@ python3 scripts/package_theme.py shika-ink
 python3 scripts/package_theme.py tidebook
 ```
 
-脚本从 CSS 文件头读取版本号，把对应 CSS、双平台安装脚本、说明、样例和预览图打包到 `downloads/`。版本变化时同步更新首页和主题索引的下载链接。原有的 `python3 scripts/package-tidebook.py` 仍可使用。
+脚本从 CSS 文件头读取版本号，把对应 CSS、双平台安装脚本、说明、样例、预览图、许可证和来源声明打包到 `downloads/`。版本变化时同步更新首页和主题索引的下载链接。原有的 `python3 scripts/package-tidebook.py` 仍可使用。打包后运行 `python3 scripts/check_themes.py`，详见 [贡献指南](../CONTRIBUTING.md)。
 
 若要接入新的单文件主题，确认两个安装脚本都指向自己的 CSS 文件，在 [打包脚本](../scripts/package_theme.py) 的 `PREVIEWS` 中登记预览图名称。多文件主题还需要把额外资源加入安装和打包流程。

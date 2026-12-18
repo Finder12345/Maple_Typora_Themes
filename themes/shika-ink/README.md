@@ -62,4 +62,6 @@
 
 ## 来源
 
-根据原文件头注释，松墨基于定制的 Shika with Counter 和对应用户样式，沿用 Drake、G2、Vue-dark、Nightnew、Ayu 的部分样式与配色思路。仓库保留原始 CSS 及署名说明。
+松墨基于定制的 Shika with Counter 和对应用户样式，沿用 Drake、G2、Vue-dark、Nightnew、Ayu 的部分样式与配色思路。部分上游版本的许可记录仍待核实。
+
+项目原创部分采用 GPL-3.0-only。仓库根目录和解压后的安装包中均附有 `LICENSE`、`THIRD_PARTY_NOTICES.md` 和 `LICENSES/`。第三方内容沿用各自许可。

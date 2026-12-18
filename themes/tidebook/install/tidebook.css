@@ -37,6 +37,10 @@
     --tb-gutter: clamp(1.35rem, 4.3vw, 4.1rem);
     --tb-size: 1.2rem;
 
+    /* 查找与替换，浅色和深色共用尺寸，匹配色与高亮色见下方调色板。 */
+    --tb-find-size: 16px;
+    --tb-find-height: 36px;
+
     /* Typora 的颜色变量与主题色联动 */
     --bg-color: var(--tb-page);
     --text-color: var(--tb-ink);
@@ -47,8 +51,6 @@
     --primary-btn-border-color: var(--tb-water);
     --primary-btn-text-color: var(--tb-page);
     --select-text-bg-color: var(--tb-selection);
-    --search-select-bg-color: var(--tb-sun);
-    --search-select-text-color: #30291f;
     --side-bar-bg-color: var(--tb-rail);
     --window-border: 1px solid var(--tb-line);
     --active-file-border-color: var(--tb-lamp);
@@ -102,7 +104,14 @@
     --tb-panel: #f1f1e7;
     --tb-surf: #e2eee7;
     --tb-note: #f6ebda;
-    --tb-highlight: #f8d999;
+    /* 日潮 · 查找匹配、当前匹配与 ==正文高亮== */
+    --tb-find-hit: #ffe1b6;
+    --tb-find-ink: #693514;
+    --search-select-bg-color: #b74c1c;
+    --search-select-text-color: #fffaf0;
+    --tb-mark-ink: #105b50;
+    --tb-highlight: #def1e9;
+    --tb-mark-line: #529b88;
     --tb-selection: #c1dfd4;
     --tb-blur: rgba(41,60,59,.38);
     --tb-rail: #133e3f;
@@ -162,7 +171,14 @@
         --tb-panel: #193139;
         --tb-surf: #1b3e41;
         --tb-note: #2d3332;
-        --tb-highlight: #584323;
+        /* 夜航 · 查找匹配、当前匹配与 ==正文高亮== */
+        --tb-find-hit: #664129;
+        --tb-find-ink: #ffe2be;
+        --search-select-bg-color: var(--tb-lamp);
+        --search-select-text-color: #28190f;
+        --tb-mark-ink: #abefde;
+        --tb-highlight: #193e40;
+        --tb-mark-line: #59ada1;
         --tb-selection: #35585d;
         --tb-blur: rgba(216,228,223,.38);
         --tb-rail: #0c1d23;
@@ -520,13 +536,17 @@ body { margin: 0; color: var(--text-color); background-color: var(--bg-color); }
 #write strong { font-weight: 700; color: var(--tb-water); }
 #write em { color: var(--tb-rust); }
 #write :is(s,del) { color: var(--tb-quiet); text-decoration-thickness: 1px; }
+/* 高亮保留原生编辑标记，折行时重复绘制圆角边框。 */
 #write mark {
-    color: inherit;
-    background: linear-gradient(transparent 50%, var(--tb-highlight) 50%, var(--tb-highlight) 95%, transparent 95%);
-    padding: 0 .09em;
+    color: var(--tb-mark-ink);
+    background: var(--tb-highlight);
+    border-radius: 1em;
+    box-shadow: inset 0 0 0 1px var(--tb-mark-line);
+    padding: .06em .5em;
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
 }
+#write mark :is(strong, b, em, .md-inline-math, .md-meta) { color: inherit; }
 #write a {
     color: var(--tb-water);
     text-decoration: underline;
@@ -1217,13 +1237,237 @@ body { margin: 0; color: var(--text-color); background-color: var(--bg-color); }
 #typora-source .CodeMirror-selected { background: var(--tb-selection) !important; }
 
 /* 09   辅助窗口 */
-#md-searchpanel, .code-tooltip-content {
+.code-tooltip-content {
     background-color: var(--tb-page);
     color: var(--tb-ink);
     border: 1px solid var(--tb-line);
+    border-radius: .45rem;
 }
-.code-tooltip-content { border-radius: .45rem; }
-#md-searchpanel input { color: var(--tb-ink); background-color: var(--tb-panel); }
+
+/* 文内查找与替换 · 保留 Typora 的开关、快捷键和原生 SVG。 */
+@media screen {
+    .on-search-panel-open {
+        --find-row: max(var(--tb-find-height), calc(var(--tb-find-size) + 16px));
+        --find-gap: 6px;
+        --find-pad: 8px;
+        --find-extra: 0px;
+        --find-tools: 0px;
+        --find-offset: calc(2 * var(--find-pad) + var(--find-row) + var(--find-extra) + var(--find-tools));
+    }
+    .on-replace-panel-open { --find-extra: calc(var(--find-row) + var(--find-gap)); }
+    .on-search-panel-open content,
+    .on-search-panel-open #typora-source {
+        top: var(--find-offset);
+        transition-property: left, right;
+    }
+    .on-search-panel-open #md-searchpanel.searchpanel-msg-mode ~ content {
+        --find-offset: calc(2 * var(--find-pad) + 2 * var(--find-row) + var(--find-extra) + var(--find-tools) + var(--find-gap));
+    }
+    #md-searchpanel {
+        --find-control: 30px;
+        --find-radius: 6px;
+        --find-ui: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+        --find-font: "Maple Mono", "Maple Mono NF", "PingFang SC", var(--find-ui);
+        max-height: none !important;
+        padding: var(--find-pad) 12px;
+        background: var(--qo-panel);
+        color: var(--text-color);
+        box-shadow: inset 0 -1px var(--tb-line), 0 3px 10px var(--qo-shadow);
+        font: 500 var(--tb-find-size)/1.4 var(--find-ui);
+        transition: none !important;
+    }
+    .mac-seamless-mode #md-searchpanel {
+        padding-top: calc(var(--title-bar-height, 28px) + var(--find-pad));
+    }
+    #searchpanel-search-group { gap: 10px; }
+    #searchpanel-search-group > div:nth-child(2) { min-width: 0; }
+    #searchpanel-search-group > div:last-child { flex: none !important; }
+    #md-searchpanel .ty-search-panel-row {
+        display: flex;
+        align-items: center;
+        height: var(--find-row);
+        gap: 4px;
+        padding: 0;
+    }
+    #md-searchpanel .ty-replace-panel-row { margin-top: var(--find-gap); transition: none; }
+    #md-searchpanel:not(.searchpanel-replace-mode) .ty-replace-panel-row,
+    #md-searchpanel:not(.searchpanel-msg-mode) #searchpanel-msg { display: none !important; }
+    #md-searchpanel .input-group-addon {
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        height: var(--find-row);
+        font-size: max(14px, .94em);
+        line-height: 1.3;
+        white-space: nowrap;
+        border: none;
+        border-radius: var(--find-radius);
+        background: transparent;
+        padding: 0 6px !important;
+    }
+    #md-searchpanel .search-type-selection {
+        width: auto;
+        gap: 4px;
+        color: var(--text-color);
+    }
+    #md-searchpanel .search-type-selection label { margin: 0; font-weight: 500; }
+    #md-searchpanel .search-type-selection .fa { color: var(--tb-quiet); }
+    #md-searchpanel.searchpanel-replace-mode #md-search-type-label {
+        visibility: visible;
+        pointer-events: none;
+    }
+    #md-searchpanel.searchpanel-replace-mode #md-search-type-label .fa { visibility: hidden; }
+    #md-searchpanel .search-type-selection::before {
+        content: "";
+        width: 1.13em;
+        height: 1.13em;
+        margin-right: 3px;
+        background: var(--tb-rust);
+        -webkit-mask: var(--find-icon) center / contain no-repeat;
+        mask: var(--find-icon) center / contain no-repeat;
+    }
+    #md-search-type-label {
+        --find-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='m15 15 6 6'/%3E%3C/svg%3E");
+    }
+    #md-searchpanel #md-replace-type-label::before {
+        --find-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 7h17l-4-4m4 4-4 4M21 17H4l4-4m-4 4 4 4'/%3E%3C/svg%3E");
+        background: var(--tb-water);
+    }
+    #md-searchpanel input {
+        min-width: 0;
+        height: var(--find-row);
+        padding: 0 .75em;
+        font: 500 var(--tb-find-size)/1.4 var(--find-font);
+        color: var(--tb-title);
+        box-shadow: none;
+        caret-color: var(--tb-rust);
+        border: 1px solid var(--qo-edge);
+        border-radius: var(--find-radius);
+        background: var(--qo-search);
+    }
+    #md-searchpanel input::placeholder { color: var(--tb-quiet); opacity: 1; }
+    #md-searchpanel #search-panel-input { padding-right: calc(3 * var(--find-control) + 14px); }
+    #md-searchpanel input:focus { outline: none; border-color: var(--tb-rust); }
+    #md-searchpanel #search-panel-replace-input:focus { border-color: var(--tb-water); caret-color: var(--tb-water); }
+    #md-searchpanel .searchpanel-search-option-btn {
+        display: grid;
+        place-items: center;
+        width: var(--find-control);
+        height: calc(var(--find-row) - 8px);
+        top: 4px;
+        right: 5px;
+        color: var(--qo-secondary);
+        border: 0;
+        background: transparent;
+        margin: 0;
+        padding: 0;
+        border-radius: 4px;
+    }
+    #md-searchpanel #searchpanel-word-option-btn { right: calc(6px + var(--find-control)); }
+    #md-searchpanel #searchpanel-case-option-btn { right: calc(7px + 2 * var(--find-control)); }
+    #md-searchpanel svg.icon { width: 22px !important; height: 17px !important; }
+    #md-searchpanel .searchpanel-search-option-btn.active {
+        color: var(--tb-water);
+        background: var(--qo-active);
+        box-shadow: inset 0 0 0 1px var(--tb-mark-line);
+    }
+    #md-searchpanel :is(#search-panel-prev, #search-panel-next, .close-btn) {
+        width: var(--find-control);
+        color: var(--qo-secondary);
+        opacity: 1;
+    }
+    #md-searchpanel .close-btn .ion-close-round { padding: 0 !important; }
+    #md-searchpanel #search-panel-status {
+        min-width: 7.5ch;
+        font-family: var(--find-font);
+        font-variant-numeric: tabular-nums;
+        color: var(--tb-rust);
+    }
+    #md-searchpanel .error-message { color: var(--tb-caution-accent); }
+    #searchpanel-search-group > div:last-child .ty-replace-panel-row > :last-child:not(.btn) { display: none !important; }
+    #md-searchpanel :is(#search-panel-replaceall-btn, #search-panel-replace-btn) {
+        flex: 1;
+        color: var(--text-color);
+        background: var(--tb-panel);
+        height: calc(var(--find-row) - 2px);
+    }
+    #md-searchpanel #search-panel-replace-btn {
+        color: var(--tb-water);
+        background: var(--qo-active);
+    }
+    #md-searchpanel .btn:not(.close-btn):hover,
+    #md-searchpanel .close-btn:hover,
+    #md-searchpanel .searchpanel-search-option-btn:not(.active):hover {
+        box-shadow: none;
+        color: var(--tb-title);
+        background: var(--tb-selection);
+    }
+    #md-searchpanel #search-panel-replace-btn:hover { color: var(--primary-btn-text-color); background: var(--tb-water); }
+    #md-searchpanel #searchpanel-msg {
+        margin: var(--find-gap) 0 0;
+        padding: 0 .8em;
+        height: var(--find-row);
+        max-height: none;
+        font-size: .92em;
+        line-height: var(--find-row);
+        color: var(--text-color);
+        background: var(--tb-panel);
+        border: none;
+        transition: none;
+    }
+    #md-searchpanel #searchpanel-msg .alert { display: flex; align-items: center; gap: .6em; }
+    #searchpanel-msg-content { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    #md-searchpanel .searchpanel-msg-btn { font-size: inherit; color: var(--tb-water); white-space: nowrap; }
+    #md-searchpanel .searchpanel-msg-icon { color: var(--tb-water); }
+    @media (max-width: 560px) {
+        .on-search-panel-open { --find-tools: calc(var(--find-row) + var(--find-gap)); }
+        #md-searchpanel { --find-control: 26px; padding-inline: 7px; }
+        #searchpanel-search-group {
+            display: grid !important;
+            grid-template-columns: auto minmax(0,1fr);
+            gap: var(--find-gap);
+        }
+        #searchpanel-search-group > div:last-child {
+            grid-column: 1 / -1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
+        #searchpanel-search-group > div:last-child .ty-replace-panel-row { margin-top: 0; flex: 1; }
+        #md-searchpanel .input-group-addon { padding-inline: 4px !important; font-size: 14px; }
+        #md-searchpanel .search-type-selection::before { display: none; }
+    }
+}
+
+/* 搜索分别覆盖 WebKit 原生范围、Typora 文字节点及 CodeMirror。 */
+@media screen {
+    ::highlight(search-hit) {
+        color: var(--tb-find-ink);
+        background-color: var(--tb-find-hit);
+    }
+    ::highlight(search-select) {
+        color: var(--search-select-text-color);
+        background-color: var(--search-select-bg-color);
+        text-shadow: none;
+    }
+    :is(#write, #typora-source) :is(.md-search-hit, .cm-search-hit, .cm-searching),
+    #write .md-fences :is(.cm-search-hit, .cm-searching) {
+        color: var(--tb-find-ink);
+        background: var(--tb-find-hit);
+        border-radius: .15em;
+    }
+    :is(#write, #typora-source) :is(.md-search-select, .cm-search-hit.CodeMirror-selected, .cm-search-hit.CodeMirror-selectedtext) {
+        color: var(--search-select-text-color) !important;
+        background: var(--search-select-bg-color) !important;
+        text-shadow: none;
+    }
+    #write :is(.md-search-hit, .md-search-select) :is(mark, strong, em, a, code, .md-inline-math-container > script) {
+        color: inherit;
+        background: transparent;
+    }
+}
+
 /* 快速打开 · 原生列表保留 Typora 的选中、滚动和回车打开行为。 */
 @media screen {
     #typora-quick-open {
@@ -1476,7 +1720,10 @@ body { margin: 0; color: var(--text-color); background-color: var(--bg-color); }
         --tb-note: #faf6ec;
         --tb-sapphire: #284966;
         --tb-rust: #923921;
+        --tb-highlight: #edf6f2;
     }
+    #md-searchpanel { display: none !important; }
+    #write mark { border: 1px solid var(--tb-mark-line); box-shadow: none; }
     #write { padding: 0; max-width: none; font-size: 11.5pt; line-height: 1.72; }
     #write > h1:first-of-type { background: none; min-height: 0; padding: 0 0 .4em; }
     #write .md-fences::before, #write .md-fences::after { display: none; }

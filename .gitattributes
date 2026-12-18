@@ -1,3 +1,8 @@
 *.command text eol=lf
 *.cmd text eol=crlf
+*.sh text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+LICENSE text eol=lf
+LICENSES/*.txt text eol=lf
 themes/*/install/*.css text eol=lf

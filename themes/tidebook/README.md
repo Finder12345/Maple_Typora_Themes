@@ -48,3 +48,7 @@ CSS 中的 **60 个 SVG** 包含 50 个语言图标、1 个通用代码图标、
 ```
 
 更新时，脚本会将内容不同的旧版备份为 `tidebook.css.bak.*`，保留个人设置。要还原，退出 Typora，移走现用 CSS，将所需备份改名为 `tidebook.css` 后重启。要卸载，切换到其他主题后移走 `tidebook.css` 即可。
+
+## 许可证
+
+项目原创部分采用 GPL-3.0-only。仓库根目录和解压后的安装包中均附有 `LICENSE`、`THIRD_PARTY_NOTICES.md` 和 `LICENSES/`。第三方内容沿用各自许可。

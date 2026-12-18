@@ -1,62 +1,143 @@
-# Maple Typora Themes
+<p align="center">
+  <img src="docs/assets/maple.svg" width="100%" alt="Maple Typora Themes · 松林、远山和暮色中的帆船">
+</p>
 
-[全部主题](themes/README.md) · [字体与依赖](docs/dependencies/README.md) · [排版样例](examples/preview.md) · [收录新主题](docs/adding-themes.md)
+<p align="center">
+  <a href="LICENSE"><img alt="GPL-3.0-only" src="https://img.shields.io/badge/license-GPL--3.0-79bfae?style=flat&amp;labelColor=26394d"></a>
+  <a href="https://github.com/Finder12345/Maple_Typora_Themes/stargazers"><img alt="GitHub Stars" src="https://img.shields.io/github/stars/Finder12345/Maple_Typora_Themes?style=flat&amp;logo=github&amp;labelColor=26394d&amp;color=f1b77d"></a>
+  <a href="https://github.com/Finder12345/Maple_Typora_Themes/forks"><img alt="GitHub Forks" src="https://img.shields.io/github/forks/Finder12345/Maple_Typora_Themes?style=flat&amp;labelColor=26394d&amp;color=86cabb"></a>
+  <a href="https://github.com/Finder12345/Maple_Typora_Themes/issues"><img alt="GitHub Issues" src="https://img.shields.io/github/issues/Finder12345/Maple_Typora_Themes?style=flat&amp;labelColor=26394d&amp;color=a8c4e2"></a>
+  <a href="https://github.com/Finder12345/Maple_Typora_Themes/commits/dev"><img alt="dev 最近提交" src="https://img.shields.io/github/last-commit/Finder12345/Maple_Typora_Themes/dev?style=flat&amp;labelColor=26394d&amp;color=c6b2df"></a>
+</p>
 
-| 主题 | 屏幕配色 | macOS / Windows |
-| --- | --- | --- |
-| [松墨 · Shika Ink 1.3](themes/shika-ink/README.md) | 固定深色，打印时切换为白底 | [下载松墨 ZIP](downloads/shika-ink-1.3.zip?raw=1) |
-| [潮汐手记 · Tidebook 1.3](themes/tidebook/README.md) | 日潮与夜航，跟随系统切换 | [下载潮汐手记 ZIP](downloads/tidebook-1.3.zip?raw=1) |
+<p align="center">
+  <strong>为中文长文与代码笔记设计的 Typora 主题</strong><br>
+  章节自动编号 · 50 组代码图标 · 单文件离线使用
+</p>
 
-## 松墨 · Shika Ink 1.3
+<p align="center">
+  <a href="#快速安装">安装</a> · <a href="#命令行安装">命令行</a> · <a href="#字体与个性化">字体</a> · <a href="CONTRIBUTING.md">贡献</a> · <a href="https://github.com/Finder12345/Maple_Typora_Themes/issues/new/choose">反馈</a>
+</p>
 
-深蓝灰纸面配上青玉色高亮和琥珀色章号，适合夜间写作和技术笔记。正文、大纲和目录自动编号，打印时保留层级并隐藏代码图标。
+<table>
+  <tr>
+    <th width="50%"><a href="themes/shika-ink/README.md">松墨 · Shika Ink</a></th>
+    <th width="50%"><a href="themes/tidebook/README.md">潮汐手记 · Tidebook</a></th>
+  </tr>
+  <tr>
+    <td align="center">
+      <a href="themes/shika-ink/previews/dark.png"><img src="themes/shika-ink/previews/dark.png" width="92%" alt="松墨深色编辑区、章节大纲和代码块"></a>
+    </td>
+    <td align="center">
+      <a href="themes/tidebook/previews/light.png"><img src="themes/tidebook/previews/light.png" width="100%" alt="潮汐手记日潮模式、海岸插画与灯塔侧栏"></a>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      深色写作 · 白底打印<br>
+      <strong><a href="downloads/shika-ink-1.3.zip?raw=1">↓ 下载 v1.3</a></strong> · <a href="themes/shika-ink/previews/print.png">打印</a>
+    </td>
+    <td align="center">
+      日潮夜航 · 跟随系统<br>
+      <strong><a href="downloads/tidebook-1.3.zip?raw=1">↓ 下载 v1.3</a></strong> · <a href="themes/tidebook/previews/dark.png">夜航</a>
+    </td>
+  </tr>
+</table>
 
-**[下载松墨 · macOS / Windows](downloads/shika-ink-1.3.zip?raw=1)**　[查看 CSS](themes/shika-ink/install/shika-ink.css)　[主题详情](themes/shika-ink/README.md)
+<p align="center">
+  <a href="themes/README.md">主题索引</a> · <a href="themes/shika-ink/previews/icons.png">松墨图标</a> · <a href="themes/tidebook/previews/icons.png">潮汐图标</a> · <a href="examples/preview.md">排版样例</a>
+</p>
 
-![松墨深色屏幕预览，左侧为章节大纲，右侧展示青色高亮、引用、色值表与 CSS 代码块](themes/shika-ink/previews/dark.png)
+## 快速安装
 
-[深色屏幕原图](themes/shika-ink/previews/dark.png)　[浅色打印预览](themes/shika-ink/previews/print.png)　[50 组语言图标](themes/shika-ink/previews/icons.png)　[打开示例文档](themes/shika-ink/sample.md)
+两款主题可以共存。先启动一次 Typora 并退出，再选择一种安装方式。
 
-## 潮汐手记 · Tidebook 1.3
+1. 下载 [松墨 ZIP](downloads/shika-ink-1.3.zip?raw=1) 或 [潮汐手记 ZIP](downloads/tidebook-1.3.zip?raw=1)，**完整解压**并保留 `install/` 文件夹。
+2. macOS 双击 `Install-macOS.command`，Windows 双击 `Install-Windows.cmd`。
+3. 重启 Typora，在「主题」中选择 **Shika Ink** 或 **Tidebook**。若希望潮汐手记一直跟随系统外观，浅色和深色主题都选 Tidebook。
 
-日间是暖白纸面和落日帆影，夜间换成深蓝海面与弯月。标题、大纲和目录自动编号，代码块按语言显示图标。一个 CSS 文件包含两套配色，随系统外观切换。
+<details>
+<summary><strong>只复制 CSS · 适合自定义目录或系统拦截脚本时使用</strong></summary>
 
-**[下载潮汐手记 · macOS / Windows](downloads/tidebook-1.3.zip?raw=1)**　[查看 CSS](themes/tidebook/install/tidebook.css)　[主题详情](themes/tidebook/README.md)
+在 Typora 的「偏好设置 → 外观 → 打开主题文件夹」里找到实际目录。先备份同名文件，再将 [shika-ink.css](themes/shika-ink/install/shika-ink.css) 或 [tidebook.css](themes/tidebook/install/tidebook.css) 放到目录顶层。每款只需一个 CSS，重启后即可选择。参见 [Typora 官方安装说明](https://support.typora.io/About-Themes/)。
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="themes/tidebook/previews/dark.png">
-  <img src="themes/tidebook/previews/light.png" alt="潮汐手记排版预览，左侧为灯塔大纲，右侧展示章节、引用、潮位表格和 Python 代码块" width="100%">
-</picture>
+默认主题目录
 
-[日潮 · 浅色原图](themes/tidebook/previews/light.png)　[夜航 · 深色原图](themes/tidebook/previews/dark.png)　[50 组语言图标](themes/tidebook/previews/icons.png)　[打开示例文档](themes/tidebook/sample.md)
+- macOS<br>`~/Library/Application Support/abnerworks.Typora/themes/`
+- Windows<br>`%APPDATA%\Typora\themes\`
 
-预览由浏览器加载原版 CSS 和本地字体渲染。Typora 中的具体字号、侧栏宽度和换行会随设置变化。
+</details>
 
-## 一键安装
+## 命令行安装
 
-1. 先打开一次 Typora，再退出。选择一款主题下载并**完整解压**，保留脚本旁的 `install` 文件夹。安装两款主题时分开解压，各运行一次安装脚本。
-2. 按系统双击对应文件。安装仅在当前用户的主题目录中进行，无需联网或管理员权限。
+已安装 Git 时，可从 `dev` 获取主题。在终端运行下面两行，已有仓库则直接进入仓库根目录。
 
-   | 系统 | 双击运行 | 默认主题目录 |
-   | --- | --- | --- |
-   | macOS | `Install-macOS.command` | `~/Library/Application Support/abnerworks.Typora/themes/` |
-   | Windows | `Install-Windows.cmd` | `%APPDATA%\Typora\themes\` |
+```sh
+git clone --depth 1 --branch dev https://github.com/Finder12345/Maple_Typora_Themes.git
+cd Maple_Typora_Themes
+```
 
-3. 重新打开 Typora，在「主题」中选择 **Shika Ink** 或 **Tidebook**。若希望 Tidebook 始终跟随系统外观，浅色和深色主题都选 Tidebook。
+选择平台，**每行安装一款**。执行后重启 Typora 选择主题。
 
-已有同名主题且内容不同时，安装脚本会在原目录生成 `主题名.css.bak.*` 备份。重复安装相同文件不会新增备份，个人设置 `主题名.user.css` 会保留。
+**macOS · 终端**
 
-**系统拦截脚本或使用自定义目录时**，在 Typora 的「偏好设置 → 外观 → 打开主题文件夹」中找到实际目录。手动备份旧版，再把解压出的 `install/shika-ink.css` 或 `install/tidebook.css` 复制到该目录的顶层，重启并选择相应主题。可参考 [Typora 官方安装说明](https://support.typora.io/About-Themes/)。
+```bash
+bash themes/shika-ink/Install-macOS.command
+bash themes/tidebook/Install-macOS.command
+```
 
-## 字体与图标
+**Windows · PowerShell**
 
-两款主题都可离线使用。字体为可选项，安装包不含字体。安装后请重启 Typora。
+```powershell
+.\themes\shika-ink\Install-Windows.cmd
+.\themes\tidebook\Install-Windows.cmd
+```
 
-| 用途 | 推荐下载 | 缺少时的表现 |
-| --- | --- | --- |
-| 中文正文 | [霞鹜文楷 Regular](https://github.com/lxgw/LxgwWenKai/releases/download/v1.530/LXGWWenKai-Regular.ttf) | 尝试 GB Fusion 等本地字体 |
-| 代码、章节编号、标题中的西文 | [Maple Mono TTF](https://github.com/subframe7536/maple-font/releases/download/v7.9/MapleMono-TTF.zip) | 代码回退到系统等宽字体 |
-| 松墨侧栏中文粗体 | [霞鹜文楷 GB Fusion Bold](https://github.com/lxgw/LxgwWenkaiGB-Fusion/releases/latest) | 自动回退，可省略 |
-| 内嵌图标 | [松墨](themes/shika-ink/previews/icons.png) · [潮汐手记](themes/tidebook/previews/icons.png) | 无需安装图标包或 Nerd Fonts |
+<details>
+<summary><strong>更新、回退和卸载</strong></summary>
 
-[字体安装指南](docs/dependencies/fonts.md) · [松墨使用说明](themes/shika-ink/README.md) · [潮汐手记使用说明](themes/tidebook/README.md)
+- **更新**　在上面克隆的仓库中运行 `git pull --ff-only`，再执行需要的安装命令。安装脚本遇到内容不同的同名文件时会先保存 `.css.bak.*` 备份，重复安装同一文件不会产生新备份。
+- **回退**　退出 Typora，在主题文件夹移走当前 CSS，把所需备份改回原文件名。例如将 `shika-ink.css.bak.XXXXXX` 改为 `shika-ink.css`。
+- **卸载**　切换到其他主题，移走对应 CSS。个人配置文件可保留。
+
+</details>
+
+## 字体与个性化
+
+推荐用 **霞鹜文楷** 排中文正文，**Maple Mono** 排代码和章号。松墨侧栏还可使用霞鹜文楷 GB Fusion Bold。未安装时会自动选用本地备用字体。图标已内嵌，安装包不含字体。[查看字体下载与安装指南 →](docs/dependencies/fonts.md)
+
+把个性化设置写入主题文件夹的 `shika-ink.user.css` 或 `tidebook.user.css`，更新不会覆盖。打开 [松墨样例](themes/shika-ink/sample.md) 或 [潮汐样例](themes/tidebook/sample.md) 即可对照。预览图由浏览器加载原版 CSS 渲染，实际字号和换行随 Typora 设置变化。
+
+<details>
+<summary><strong>示例 · 调整版心、行距与标题插画</strong></summary>
+
+松墨 · `shika-ink.user.css`
+
+```css
+:root {
+  --sh-width: 58rem;
+  --sh-leading: 1.65;
+}
+```
+
+潮汐手记 · `tidebook.user.css`
+
+```css
+:root {
+  --tb-width: 58rem;
+  --tb-scene: none;
+  --tb-art-width: 0px;
+}
+```
+
+</details>
+
+## 参与贡献
+
+欢迎提交主题、改进排版或报告兼容性问题。请先阅读 [贡献指南](CONTRIBUTING.md)，再按 [主题模板](templates/theme/) 整理文件。开发分支为 `dev`。
+
+[提交问题](https://github.com/Finder12345/Maple_Typora_Themes/issues/new/choose) · [查看 Pull Requests](https://github.com/Finder12345/Maple_Typora_Themes/pulls) · [打包说明](docs/adding-themes.md)
+
+## 许可证
+
+© 2026 Finder12345 与项目贡献者。原创代码和文档采用 [GNU GPL v3.0 only](LICENSE)（`GPL-3.0-only`）。第三方内容沿用原许可。松墨部分上游样式的授权记录尚待核实，详见 [来源与第三方声明](THIRD_PARTY_NOTICES.md)。
