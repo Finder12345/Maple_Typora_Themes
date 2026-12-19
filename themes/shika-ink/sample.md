@@ -41,3 +41,5 @@
 ## 附记
 
 第二天回到那段石阶，昨天取色的地方已经落满了松针。
+
+排版时用了[霞鹜文楷](https://github.com/lxgw/LxgwWenKai)，也查阅了 [MDN 的文字颜色说明](https://developer.mozilla.org/zh-CN/docs/Web/CSS/color)和 [Typora 主题说明](https://support.typora.io/About-Themes/)。

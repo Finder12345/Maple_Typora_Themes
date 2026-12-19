@@ -8,7 +8,7 @@ from zipfile import ZIP_DEFLATED, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 PREVIEWS = {
-    "shika-ink": ("dark", "print", "icons"),
+    "shika-ink": ("dark", "print", "icons", "links"),
     "tidebook": ("light", "dark", "icons"),
 }
 

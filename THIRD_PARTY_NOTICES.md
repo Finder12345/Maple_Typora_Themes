@@ -22,4 +22,5 @@ Copyright © 2026 Finder12345 and Maple Typora Themes contributors
 
 - [霞鹜文楷](https://github.com/lxgw/LxgwWenKai)、[霞鹜文楷 GB Fusion](https://github.com/lxgw/LxgwWenkaiGB-Fusion) 和 [Maple Mono](https://github.com/subframe7536/maple-font) 由 CSS 在本机查找。仓库和安装包均不包含字体文件。
 - 代码块内嵌的语言和工具标识用于识别对应技术。相关名称、商标与标识归各自权利人所有。项目许可不授予第三方商标使用权。
+- Shika Ink 的 20 组站点图标取自 [Simple Icons 14.15.0](https://www.npmjs.com/package/simple-icons/v/14.15.0)。保留原始 SVG 路径，移除标题和角色属性，内嵌为随链接文字着色的 CSS 蒙版。图标集采用 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)，各品牌标识仍受相应权利和使用规范约束，详见[上游声明](https://github.com/simple-icons/simple-icons/blob/14.15.0/DISCLAIMER.md)。
 - 本项目由社区独立维护，与 [Typora](https://typora.io/) 官方无隶属关系，不包含 Typora 应用程序。
