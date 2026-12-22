@@ -530,17 +530,36 @@ body {
     margin-inline-start: 0;
     list-style-position: outside;
 }
+/* 按 li 的嵌套深度取 H2–H6 编号色。混排时连续计层，第五层起沿用 H6。 */
 #write li {
+    --sh-list-level: var(--sh-level-2);
+    --sh-list-marker: var(--sh-list-level);
+    --sh-check-fill: var(--sh-list-level);
+    --sh-check-border: var(--sh-list-level);
     margin-inline-start: 0;
     padding-inline-start: 0;
     line-height: 1.8;
+}
+#write li li { --sh-list-level: var(--sh-level-3); }
+#write li li li { --sh-list-level: var(--sh-level-4); }
+#write li li li li { --sh-list-level: var(--sh-level-5); }
+#write li li li li li { --sh-list-level: var(--sh-level-6); }
+/* 屏幕上混入底色，减弱任务框的视觉分量。打印和旧版内核直接使用编号色。 */
+@media screen {
+    @supports (color: color-mix(in srgb, black, white)) {
+        #write li {
+            --sh-list-marker: color-mix(in srgb, var(--sh-list-level) 86%, var(--bg-color));
+            --sh-check-fill: color-mix(in srgb, var(--sh-list-level) 76%, var(--bg-color));
+            --sh-check-border: color-mix(in srgb, var(--sh-list-level) 60%, var(--bg-color));
+        }
+    }
 }
 /* 段落后紧接子列表时，父子项与同级项使用相同的间距。 */
 #write li > p:has(+ :is(ul, ol)) { margin-bottom: 0; }
 #write li > :is(ul, ol) { margin-block: var(--sh-list-gap) 0; }
 #write li + li { margin-top: var(--sh-list-gap); }
 #write li::marker {
-    color: var(--sh-jade);
+    color: var(--sh-list-marker);
     font-family: var(--monospace);
     font-size: inherit;
     font-variant-numeric: tabular-nums;
@@ -576,7 +595,7 @@ body {
         padding: 0;
         text-align: start;
         text-indent: 0;
-        color: var(--sh-jade);
+        color: var(--sh-list-marker);
         font-family: var(--monospace);
         font-variant-numeric: tabular-nums;
         font-size: inherit;
@@ -618,7 +637,7 @@ body {
     padding: 0 !important;
     -webkit-appearance: none;
     appearance: none;
-    border: max(1.5px, .1em) solid var(--sh-muted);
+    border: max(1.5px, .1em) solid var(--sh-check-border);
     border-radius: .28em;
     background: var(--bg-color) no-repeat center / 84% 84%;
     cursor: pointer;
@@ -627,16 +646,19 @@ body {
 }
 #write li:is(.md-task-list-item, .task-list-item) input[type="checkbox"]::before,
 #write li:is(.md-task-list-item, .task-list-item) input[type="checkbox"]::after { content: none; }
-#write li:is(.md-task-list-item, .task-list-item) input[type="checkbox"]:hover { border-color: var(--sh-jade); }
+#write li:is(.md-task-list-item, .task-list-item) input[type="checkbox"]:hover {
+    --sh-check-border: var(--sh-list-marker);
+    --sh-check-fill: var(--sh-list-marker);
+}
 #write li:is(.md-task-list-item, .task-list-item) input[type="checkbox"]:focus-visible {
-    outline: 2px solid var(--sh-jade);
+    outline: 2px solid var(--sh-list-level);
     outline-offset: 3px;
 }
 #write li:is(.md-task-list-item, .task-list-item) input[type="checkbox"]:checked,
 #write li.task-list-done > input[type="checkbox"],
 #write li.task-list-done > :is(p,label) > input[type="checkbox"]:first-child {
-    border-color: var(--sh-jade) !important;
-    background-color: var(--sh-jade) !important;
+    border-color: var(--sh-check-fill) !important;
+    background-color: var(--sh-check-fill) !important;
     background-image: var(--sh-tick) !important;
 }
 #write li.task-list-done > :is(p,label) { color: var(--sh-muted); }
