@@ -1294,64 +1294,71 @@ body {
     overflow-wrap: normal;
 }
 #write .md-fences:not(.md-fences-advanced,[mermaid-type],[lang="mermaid"],[lang="flow"],[lang="sequence"],[lang="plantuml"]) {
+    --sh-fence-pad: 1.18rem;
+    --sh-fence-icon: 1.125rem;
+    --sh-lang-left: calc(var(--sh-fence-pad) + var(--sh-fence-icon) + .4375rem);
+    --sh-lang-width: calc(100% - var(--sh-lang-left) - var(--sh-fence-pad));
+    --sh-bar-top: .625rem;
+    --sh-bar-height: 1.625rem;
     position: relative;
     background: var(--code-block-bg-color);
     color: var(--code-block-color);
     border: 1px solid var(--sh-line);
-    padding: 2.7rem 1.18rem 1rem !important;
+    padding: 2.7rem var(--sh-fence-pad) 1rem !important;
     border-radius: .6rem;
     caret-color: var(--sh-gold);
 }
 #write .md-fences:not(.md-fences-advanced,[mermaid-type],[lang="mermaid"],[lang="flow"],[lang="sequence"],[lang="plantuml"])::before {
     content: "";
     position: absolute;
-    top: .59rem;
-    left: 1.18rem;
-    width: 1.55rem;
-    height: 1.55rem;
+    top: var(--sh-bar-top);
+    left: var(--sh-fence-pad);
+    width: var(--sh-fence-icon);
+    height: var(--sh-bar-height);
     pointer-events: none;
     background-position: left center;
     background-size: contain;
     background-repeat: no-repeat;
 }
-#write .md-fences[lang]:not(.md-fences-advanced,.md-focus,[mermaid-type],[lang="mermaid"],[lang="flow"],[lang="sequence"],[lang="plantuml"])::after {
-    content: attr(lang);
-    font: 500 .79rem/1.25 var(--monospace);
-    letter-spacing: .1em;
-    color: #bac9df;
+#write .md-fences:is([lang],[data-lang],[data-language]):not(.md-fences-advanced,.md-focus,[mermaid-type],[lang="mermaid"],[lang="flow"],[lang="sequence"],[lang="plantuml"])::after {
+    content: var(--sh-lang-label, attr(lang));
+    font: 500 .8125rem/var(--sh-bar-height) var(--monospace);
+    letter-spacing: .015em;
+    color: #b9c9d9;
     position: absolute;
-    top: .9rem;
-    right: 1.2rem;
-    text-transform: uppercase;
-    max-width: 52%;
+    top: var(--sh-bar-top);
+    left: var(--sh-lang-left);
+    max-width: var(--sh-lang-width);
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
     pointer-events: none;
 }
-/* 语言选择器沿用 Typora 自带的输入框，定位在图标旁。保留原生显隐、键盘和补全行为。 */
+#write .md-fences[data-lang]:not([lang])::after { --sh-lang-label: attr(data-lang); }
+#write .md-fences[data-language]:not([lang],[data-lang])::after { --sh-lang-label: attr(data-language); }
+/* 标签和原生语言框共用左侧起点。让容器保持可溢出，避免裁掉补全菜单。 */
 @media screen {
     #write .md-fences + .md-fences { margin-top: max(34px, 2.35rem); }
     #write .md-fences:not(.md-fences-advanced,[mermaid-type],[lang="mermaid"],[lang="flow"],[lang="sequence"],[lang="plantuml"]) > .code-tooltip {
         position: absolute !important;
-        top: .48rem !important;
+        top: var(--sh-bar-top) !important;
         bottom: auto !important;
-        right: .9rem !important;
-        left: auto !important;
+        right: auto !important;
+        left: var(--sh-lang-left) !important;
         transform: none !important;
         margin: 0 !important;
         padding: 0 !important;
         box-sizing: border-box;
-        width: min(11.5rem, 58%) !important;
-        min-width: 0 !important;
-        max-width: calc(100% - 4.1rem);
-        height: 1.72rem !important;
-        line-height: 1.72rem;
+        width: fit-content !important;
+        min-width: min(5.375rem, var(--sh-lang-width)) !important;
+        max-width: min(15rem, var(--sh-lang-width));
+        height: var(--sh-bar-height) !important;
+        line-height: var(--sh-bar-height);
         border: none;
         background: var(--code-block-bg-color) !important;
         color: #c9d8ec;
         border-radius: .3rem;
-        text-align: right;
+        text-align: center;
         box-shadow: none;
         white-space: nowrap;
         overflow: visible;
@@ -1360,23 +1367,29 @@ body {
     #write .md-fences:not(.md-fences-advanced,[mermaid-type],[lang="mermaid"],[lang="flow"],[lang="sequence"],[lang="plantuml"]) > .code-tooltip :is(input.mode,input[type="text"],.ty-input) {
         box-sizing: border-box;
         display: inline-block;
-        font: 500 .82rem/1.4 var(--monospace) !important;
-        text-align: right;
+        font: 500 .8125rem/calc(var(--sh-bar-height) - 2px) var(--monospace) !important;
+        text-align: center;
         color: inherit !important;
-        background-color: var(--code-block-bg-color) !important;
-        border: 1px solid var(--sh-line);
+        background-color: #182330 !important;
+        border: 1px solid #435a6f;
         border-radius: .32rem;
         margin: 0 !important;
-        padding: .08rem .45rem !important;
-        min-width: 0 !important;
-        width: 100% !important;
+        padding: 0 .75rem !important;
+        min-width: 100% !important;
+        width: var(--sh-input-width, auto) !important;
         max-width: 100%;
-        height: 1.72rem !important;
+        height: var(--sh-bar-height) !important;
+        field-sizing: content;
+        white-space: nowrap;
+        overflow: hidden;
         vertical-align: top;
         box-shadow: none;
     }
-    #write .md-fences > .code-tooltip input:focus { outline: 1px solid #a4c9f7; outline-offset: -1px; }
-    #write .md-fences:is(.md-focus,:focus-within)::after { content: none !important; }
+    @supports not (field-sizing: content) {
+        #write .md-fences > .code-tooltip input { --sh-input-width: 8rem; }
+    }
+    #write .md-fences > .code-tooltip :is(input,.ty-input):focus { outline: 1px solid #7698b1; outline-offset: -1px; }
+    #write .md-fences:has(> .code-tooltip:focus-within)::after { content: none !important; }
 }
 @media print {
     #write .md-fences > .code-tooltip { display: none !important; }
