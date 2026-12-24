@@ -554,8 +554,8 @@ body {
         }
     }
 }
-/* 段落后紧接子列表时，父子项与同级项使用相同的间距。 */
-#write li > p:has(+ :is(ul, ol)) { margin-bottom: 0; }
+/* 紧接段落的子列表和引用块自行控制间距。 */
+#write li > p:has(+ :is(ul, ol, blockquote)) { margin-bottom: 0; }
 #write li > :is(ul, ol) { margin-block: var(--sh-list-gap) 0; }
 #write li + li { margin-top: var(--sh-list-gap); }
 #write li::marker {
@@ -897,8 +897,9 @@ body {
 }
 /* 普通引用只留下细线，装饰不占用文本的第一行。 */
 #write blockquote {
+    --sh-quote-pad: .74em;
     margin: 1.13em 0;
-    padding: .74em 1.08em;
+    padding: var(--sh-quote-pad) 1.08em;
     border: 0;
     border-inline-start: 3px solid var(--sh-callout-fg, var(--blockquote-border-color));
     border-radius: 0 .35rem .35rem 0;
@@ -908,10 +909,23 @@ body {
 }
 #write blockquote::before { content: none; }
 #write blockquote blockquote {
+    --sh-quote-pad: .16em;
     margin-block: .5em;
     background-color: transparent;
     border-color: var(--sh-line);
-    padding-block: .16em;
+}
+/* 列表项末尾的引用也保留下间距，与下一项的上间距折叠。 */
+#write li > blockquote:not(:first-child) { margin-block: .5em; }
+#write li > blockquote + p { margin-top: 0; }
+/* 引用内列表末尾的空段落仍可点击，获得焦点后恢复正常行高。 */
+#write li > blockquote:has(> :is(ul, ol) + p.md-p:empty:last-child:not(.md-focus)) {
+    padding-bottom: 0;
+    & > :nth-last-child(2) { margin-bottom: 0; }
+    & > p:last-child {
+        margin-top: 0;
+        min-height: var(--sh-quote-pad);
+        line-height: var(--sh-quote-pad);
+    }
 }
 
 /* Typora 提示块和常见导出结构。标题行继续使用原有图标及本地化标题。 */
