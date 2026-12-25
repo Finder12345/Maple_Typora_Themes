@@ -553,6 +553,8 @@ body {
             --sh-check-border: color-mix(in srgb, var(--sh-list-level) 60%, var(--bg-color));
         }
     }
+    /* 让 Typora 的零宽占位符独占一行，避免 WebKit 把空列表项的光标画在行顶。 */
+    .html-for-mac #write li > p.md-p:empty::after { display: block; }
 }
 /* 紧接段落的子列表和引用块自行控制间距。 */
 #write li > p:has(+ :is(ul, ol, blockquote)) { margin-bottom: 0; }
